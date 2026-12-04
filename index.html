@@ -10,9 +10,21 @@
   <title>Quizzman UI — Architecture &amp; Runtime Registry</title>
   <link rel="alternate" hreflang="en" href="https://ui.quizzman.com/" />
   <link rel="alternate" hreflang="vi" href="https://ui.quizzman.com/?lang=vi" />
-  <link rel="sitemap" type="application/xml" href="/qmf/sitemap.xml" />
-  <link rel="alternate" type="text/plain" title="LLM instructions" href="/qmf/llms.txt" />
-  <link rel="alternate" type="text/plain" title="LLM full index" href="/qmf/llms-full.txt" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Quizzman UI" />
+  <meta property="og:title" content="Quizzman UI (QMF / Zentro) — Design System, Shell Runtime &amp; Registry" />
+  <meta property="og:description" content="Modular design tokens, UI component catalog, QMFShell v2.2.95, Unified Header v3.14.3, Legatus v1.4.9, API references, and AI-ready Markdown specs for Quizzman web platforms." />
+  <meta property="og:url" content="https://ui.quizzman.com/" />
+  <meta property="og:image" content="https://ui.quizzman.com/qmf/assets/logo/quizzman-logo.png" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Quizzman UI (QMF / Zentro) — Design System &amp; Runtime Registry" />
+  <meta name="twitter:description" content="Modular design tokens, UI component catalog, QMFShell v2.2.95, Unified Header v3.14.3, Legatus v1.4.9, and AI-ready Markdown specs." />
+  <meta name="twitter:image" content="https://ui.quizzman.com/qmf/assets/logo/quizzman-logo.png" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+  <link rel="alternate" type="text/plain" title="LLM instructions" href="/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM full index" href="/llms-full.txt" />
+  <link rel="alternate" type="application/linkset+json" title="API Catalog" href="/.well-known/api-catalog" />
   <link rel="icon" href="/qmf/assets/logo/favicon-32.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,13 +46,48 @@
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "Organization",
+        "@id": "https://quizzman.com/#organization",
+        "name": "Quizzman",
+        "url": "https://quizzman.com/",
+        "logo": "https://ui.quizzman.com/qmf/assets/logo/quizzman-logo.png"
+      },
+      {
         "@type": "WebSite",
         "@id": "https://ui.quizzman.com/#website",
         "url": "https://ui.quizzman.com/",
-        "name": "Quizzman UI",
-        "publisher": {
-          "@id": "https://quizzman.com/#organization"
-        }
+        "name": "Quizzman UI (QMF / Zentro)",
+        "description": "Modular architecture specifications, design tokens, UI component catalog, shell runtime, and AI-ready Markdown documentation for Quizzman web platforms.",
+        "publisher": { "@id": "https://quizzman.com/#organization" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://ui.quizzman.com/#webpage",
+        "url": "https://ui.quizzman.com/",
+        "name": "Quizzman UI — Architecture & Runtime Registry",
+        "isPartOf": { "@id": "https://ui.quizzman.com/#website" },
+        "dateModified": "2026-12-05",
+        "inLanguage": ["en", "vi"]
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://ui.quizzman.com/#framework",
+        "name": "Quizzman UI (Zentro / QMF)",
+        "version": "3.0.1",
+        "programmingLanguage": ["JavaScript", "CSS"],
+        "runtimePlatform": "Web Browser / ESM",
+        "license": "https://opensource.org/licenses/MIT",
+        "codeRepository": "https://github.com/the-quizzman/Quizzman-Zentro",
+        "url": "https://ui.quizzman.com/",
+        "releaseNotes": "Core/Tokens/UI 3.0.1 · Shell 2.2.95 · Header 3.14.3 · Legatus 1.4.9 · Alpha 4.0.0-alpha.1",
+        "author": { "@id": "https://quizzman.com/#organization" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Quizzman", "item": "https://quizzman.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Quizzman UI", "item": "https://ui.quizzman.com/" }
+        ]
       }
     ]
   }
@@ -67,7 +114,7 @@
           <a href="#components" class="nav-link" data-i18n="nav_components">Components</a>
           <a href="#guides" class="nav-link" data-i18n="nav_guides">Guides</a>
           <a href="/qmf/docs/API.md" class="nav-link" data-i18n="nav_api">API</a>
-          <a href="/registry/" class="nav-link" data-i18n="nav_registry">Registry</a>
+          <a href="/qmf/api-index.json" class="nav-link" data-i18n="nav_registry">Registry</a>
           <a href="#ai" class="nav-link" data-i18n="nav_ai">AI</a>
           <a href="#examples" class="nav-link" data-i18n="nav_examples">Examples</a>
           <a href="/qmf/docs/v4/QMF_SPEC.md" class="nav-link">Standard</a>
@@ -99,7 +146,7 @@
         <a href="#components" data-i18n="nav_components">Components</a>
         <a href="#guides" data-i18n="nav_guides">Guides</a>
         <a href="/qmf/docs/API.md" data-i18n="nav_api">API</a>
-        <a href="/registry/" data-i18n="nav_registry">Registry</a>
+        <a href="/qmf/api-index.json" data-i18n="nav_registry">Registry</a>
         <a href="#ai" data-i18n="nav_ai">AI</a>
         <a href="#examples" data-i18n="nav_examples">Examples</a>
         <a href="/qmf/docs/v4/QMF_SPEC.md">Standard</a>
@@ -129,20 +176,24 @@
 
         <!-- REGISTRY STATUS ROW -->
         <div class="registry-status-row" aria-label="Framework status">
-          <span>Release <strong>4.0.0-alpha.1</strong></span>
+          <span>Core <strong>3.0.1</strong></span>
           <span class="status-sep">·</span>
-          <span>Stable <strong>3.0.0</strong></span>
+          <span>Shell <strong>2.2.95</strong></span>
           <span class="status-sep">·</span>
-          <span>Registry <strong>5 packages</strong></span>
+          <span>Header <strong>3.14.3</strong></span>
           <span class="status-sep">·</span>
-          <span>Core <strong>Vanilla JS</strong></span>
+          <span>Legatus <strong>1.4.9</strong></span>
+          <span class="status-sep">·</span>
+          <span>Alpha <strong>4.0.0-alpha.1</strong></span>
+          <span class="status-sep">·</span>
+          <span>Packages <strong>19</strong></span>
         </div>
 
         <!-- FLAT INSTALL CODE BAR -->
         <div class="install-bar">
           <span class="install-label">$</span>
           <code>npm i @qmf/runtime@4.0.0-alpha.1</code>
-          <button type="button" class="copy-btn" data-copy="npm i @qmf/runtime@4.0.0-alpha.1 --registry https://ui.quizzman.com/registry/" aria-label="Copy install command">Copy</button>
+          <button type="button" class="copy-btn" data-copy="npm i @qmf/runtime@4.0.0-alpha.1" aria-label="Copy install command">Copy</button>
         </div>
       </section>
 
@@ -210,7 +261,7 @@
           <div class="engine-index-row">
             <div class="engine-index-header">
               <span class="engine-index-num">06</span>
-              <a href="/registry/" class="engine-index-name">Package Registry</a>
+              <a href="/qmf/api-index.json" class="engine-index-name">Package Registry</a>
               <span class="engine-index-count">5 packages</span>
             </div>
             <div class="engine-index-sub">
@@ -259,7 +310,7 @@
               <span class="meta-sep">·</span>
               <span>UI Kit</span>
               <span class="meta-sep">·</span>
-              <span>v3.4.0</span>
+              <span>v3.14.3</span>
               <span class="meta-sep">·</span>
               <span>Responsive Island</span>
             </div>
@@ -557,7 +608,7 @@ bootstrap({ manifest: './qmf.json' }).then(app =&gt; {
               <span class="ai-desc">In-browser interactive sandbox with authentication &amp; state store</span>
             </div>
           </a>
-          <a href="/qmf/docs/v4/examples/app/" class="ai-paper-item">
+          <a href="/qmf/docs/v4/CONTRACT.md" class="ai-paper-item">
             <span class="ai-ext">APP</span>
             <div class="ai-info">
               <span class="ai-name">Reference Dashboard Application</span>
@@ -571,7 +622,7 @@ bootstrap({ manifest: './qmf.json' }).then(app =&gt; {
               <span class="ai-desc">Visual documentation shell for buttons, modals, forms &amp; tables</span>
             </div>
           </a>
-          <a href="/qmf/docs/v4/examples/ai-workflow/" class="ai-paper-item">
+          <a href="/qmf/docs/v4/AI_RULES.md" class="ai-paper-item">
             <span class="ai-ext">AGENT</span>
             <div class="ai-info">
               <span class="ai-name">AI Autonomous Workflows</span>
@@ -602,15 +653,15 @@ bootstrap({ manifest: './qmf.json' }).then(app =&gt; {
           <a href="/qmf/docs/API.md" data-i18n="footer_api">API</a>
           <a href="#components" data-i18n="nav_components">Components</a>
           <a href="/qmf/docs/ARCHITECTURE.md" data-i18n="footer_guides">Architecture</a>
-          <a href="/registry/" data-i18n="footer_registry">Registry</a>
-          <a href="/qmf/llms.txt" data-i18n="footer_ai">AI (llms.txt)</a>
+          <a href="/qmf/api-index.json" data-i18n="footer_registry">API Index</a>
+          <a href="/llms.txt" data-i18n="footer_ai">AI (llms.txt)</a>
           <a href="https://paper.quizzman.com">Paper Standard</a>
           <a href="https://github.com/the-quizzman">GitHub</a>
         </nav>
       </div>
       <div class="footer-bottom">
         <div class="footer-domain">ui.quizzman.com</div>
-        <div>Quizzman UI Standard (QMF 4.0) · MIT License · Stable 3.0.0 · Alpha 4.0.0-alpha.1</div>
+        <div>Quizzman UI Standard · Core 3.0.1 · Shell 2.2.95 · Header 3.14.3 · Legatus 1.4.9 · Alpha 4.0.0-alpha.1 · MIT · Updated 2026-12-05</div>
       </div>
     </div>
   </footer>

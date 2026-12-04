@@ -1,70 +1,88 @@
-# Zentro — Full LLM Index
-> Expanded documentation map for AI agents (ChatGPT, Claude, Gemini, Cursor, Copilot, Codex, OpenHands, OpenRouter).
-> Prefer this file when you need exhaustive links. For a short overview use /qmf/llms.txt.
+# Quizzman UI (Zentro / QMF) — Full LLM Index
+> Exhaustive machine-readable documentation map for AI coding agents and search assistants (ChatGPT, Claude, Gemini, Perplexity, Cursor, Copilot, Codex).
+> Short overview: https://ui.quizzman.com/llms.txt
+> Note: Every `.md` URL below returns raw UTF-8 Markdown directly to AI fetchers and search crawlers (`Vary: Accept, User-Agent`).
 
-## Identity
-- Product: Zentro (Modular Framework + Runtime)
-- Short / code: QMF (legacy — `@qmf/*`, `/qmf/`, `QMF` global)
-- Stable: 3.0.0 (CDN / @qmf/core stack)
-- Alpha: 4.0.0-alpha.1 (vanilla JS contract runtime — @qmf/contract, @qmf/events, @qmf/runtime, @qmf/inspect, @qmf/qmf-cli)
+## Identity & Live Versions (Updated 2026-12-05)
+- Product: Quizzman UI / Zentro (Modular Design System + Shell Runtime)
+- Legacy Code: QMF (`@qmf/*`, `/qmf/`, `QMF`, `QMFShell`)
 - Home: https://ui.quizzman.com/
-- Language (4.0): JavaScript (vanilla ESM). No JSX in Foundation/Runtime/Component/Module layers.
+- Repository: https://github.com/the-quizzman/Quizzman-Zentro
+- License: MIT
+- Stable Core / Tokens / UI / Header / Footer / Auth-Shell: **3.0.1**
+- Loading Screen (`@qmf/loading-screen`): **3.0.2**
+- SEO Package (`@qmf/seo`): **1.0.0**
+- Shell Fleet Loader (`qmf-shell.js` / `qmf-shell.rev`): **2.2.95**
+- Unified Global Header (`unified-header.js`): **3.14.3** (Join Overlay **1.0.5**)
+- Legatus Realtime & Activity/Inbox SDK (`@qmf/legatus`): **1.4.9**
+- Shared Workspace & Site Refresh (`modules/workspace/*`): **2026-11-08**
+- Next-gen Vanilla ESM Contract Runtime (`@qmf/runtime`, `@qmf/contract`, `@qmf/events`, `@qmf/inspect`, `@qmf/qmf-cli`): **4.0.0-alpha.1**
+- Live Version API: https://ui.quizzman.com/qmf/version
+- Health API: https://ui.quizzman.com/health
 
-## Machine-readable indexes
-- https://ui.quizzman.com/qmf/llms.txt
-- https://ui.quizzman.com/qmf/llms-full.txt
+## Discovery & Machine Indexes
+- https://ui.quizzman.com/llms.txt
+- https://ui.quizzman.com/llms-full.txt
+- https://ui.quizzman.com/.well-known/api-catalog
+- https://ui.quizzman.com/sitemap.xml
+- https://ui.quizzman.com/robots.txt
 - https://ui.quizzman.com/qmf/docs-index.json
 - https://ui.quizzman.com/qmf/api-index.json
 - https://ui.quizzman.com/qmf/components.json
 - https://ui.quizzman.com/qmf/search.json
-- https://ui.quizzman.com/qmf/sitemap.xml
-- https://ui.quizzman.com/qmf/schemas/index.json
-- https://ui.quizzman.com/registry/ (npm / Verdaccio — @qmf packages)
 
-## Human docs
-- https://ui.quizzman.com/qmf/docs.html
-- https://ui.quizzman.com/qmf/docs/USAGE.md
-- https://ui.quizzman.com/qmf/docs/API.md
-- https://ui.quizzman.com/qmf/docs/ARCHITECTURE.md
-- https://ui.quizzman.com/qmf/docs/ARCHITECTURE.public.md
-- https://ui.quizzman.com/qmf/docs/MIGRATION.md
-- https://ui.quizzman.com/qmf/docs/header-settings-setup.md
+## Core Documentation (v3 Stable)
+- Usage & CDN Setup: https://ui.quizzman.com/qmf/docs/USAGE.md
+- Core API Reference: https://ui.quizzman.com/qmf/docs/API.md
+- Architecture Overview: https://ui.quizzman.com/qmf/docs/ARCHITECTURE.md
+- Public Architecture Notes: https://ui.quizzman.com/qmf/docs/ARCHITECTURE.public.md
+- Header & Settings Guide: https://ui.quizzman.com/qmf/docs/header-settings-setup.md
+- Migration v2 -> v3: https://ui.quizzman.com/qmf/docs/MIGRATION.md
+- Path Registry: https://ui.quizzman.com/qmf/docs/paths/
 
-## QMF 4.0 (AI-first contract)
-- https://ui.quizzman.com/qmf/docs/v4/README.md
-- https://ui.quizzman.com/qmf/docs/v4/QMF_SPEC.md
-- https://ui.quizzman.com/qmf/docs/v4/CONTRACT.md
-- https://ui.quizzman.com/qmf/docs/v4/CONVENTION.md
-- https://ui.quizzman.com/qmf/docs/v4/AI_RULES.md
-- https://ui.quizzman.com/qmf/docs/v4/CLI_SPEC.md
-- https://ui.quizzman.com/qmf/docs/v4/EVENT_SPEC.md
-- https://ui.quizzman.com/qmf/docs/v4/MODULE_SPEC.md
-- https://ui.quizzman.com/qmf/docs/v4/PLUGIN_SPEC.md
-- https://ui.quizzman.com/qmf/docs/v4/STATE_SPEC.md
-- https://ui.quizzman.com/qmf/docs/v4/INTROSPECTION.md
-- https://ui.quizzman.com/qmf/docs/v4/LANGUAGE.md
-- https://ui.quizzman.com/qmf/docs/v4/MIGRATION_v3_v4.md
-- https://ui.quizzman.com/qmf/docs/v4/IMPLEMENTATION.md
-- https://ui.quizzman.com/qmf/docs/v4/ROADMAP.md
-- Live demo: https://ui.quizzman.com/qmf/v4-demo/
+## QMF / Zentro 4.0 Specifications (Alpha)
+- Overview: https://ui.quizzman.com/qmf/docs/v4/README.md
+- Core Specification: https://ui.quizzman.com/qmf/docs/v4/QMF_SPEC.md
+- Contract Specification (`qmf.schema.json`): https://ui.quizzman.com/qmf/docs/v4/CONTRACT.md
+- Conventions: https://ui.quizzman.com/qmf/docs/v4/CONVENTION.md
+- CLI Specification: https://ui.quizzman.com/qmf/docs/v4/CLI_SPEC.md
+- Event Bus Specification: https://ui.quizzman.com/qmf/docs/v4/EVENT_SPEC.md
+- Module Specification: https://ui.quizzman.com/qmf/docs/v4/MODULE_SPEC.md
+- Plugin Specification: https://ui.quizzman.com/qmf/docs/v4/PLUGIN_SPEC.md
+- State Management Specification: https://ui.quizzman.com/qmf/docs/v4/STATE_SPEC.md
+- Introspection & Doctor: https://ui.quizzman.com/qmf/docs/v4/INTROSPECTION.md
+- AI Agent Coding Rules: https://ui.quizzman.com/qmf/docs/v4/AI_RULES.md
+- Implementation Guide: https://ui.quizzman.com/qmf/docs/v4/IMPLEMENTATION.md
+- Language Policy (Vanilla ESM): https://ui.quizzman.com/qmf/docs/v4/LANGUAGE.md
+- Migration v3 -> v4: https://ui.quizzman.com/qmf/docs/v4/MIGRATION_v3_v4.md
+- Roadmap: https://ui.quizzman.com/qmf/docs/v4/ROADMAP.md
+- Interactive Demo: https://ui.quizzman.com/qmf/v4-demo/
 
-## Schemas (SSOT)
-- https://ui.quizzman.com/qmf/schemas/qmf.schema.schema.json
-- https://ui.quizzman.com/qmf/schemas/module.manifest.schema.json
-- https://ui.quizzman.com/qmf/schemas/event.schema.json
+## JSON Schemas
+- Schema Index: https://ui.quizzman.com/qmf/schemas/index.json
+- Event Schema: https://ui.quizzman.com/qmf/schemas/event.schema.json
+- Module Manifest Schema: https://ui.quizzman.com/qmf/schemas/module.manifest.schema.json
+- QMF Contract Schema: https://ui.quizzman.com/qmf/schemas/qmf.schema.schema.json
 
-## CDN (stable v3)
-- https://ui.quizzman.com/qmf/v3/tokens.css
-- https://ui.quizzman.com/qmf/v3/qmf.min.js
-- https://ui.quizzman.com/qmf/dist/qmf.min.js
+## Verified Production CDN Assets
+- Design Tokens CSS: https://ui.quizzman.com/qmf/dist/tokens.css
+- UI Kit CSS: https://ui.quizzman.com/qmf/dist/ui.css
+- Combined QMF CSS: https://ui.quizzman.com/qmf/dist/qmf.css
+- QMF Core Minified JS: https://ui.quizzman.com/qmf/dist/qmf.min.js
+- QMF Shell Loader (v2.2.95): https://ui.quizzman.com/qmf/dist/modules/shell/qmf-shell.js
+- QMF Shell Rev Signal: https://ui.quizzman.com/qmf/dist/modules/shell/qmf-shell.rev
+- Legatus SDK JS (v1.4.9): https://ui.quizzman.com/qmf/dist/legatus/legatus.min.js
+- Legatus SDK CSS (v1.4.9): https://ui.quizzman.com/qmf/dist/legatus/legatus.css
+- Workspace CSS: https://ui.quizzman.com/qmf/dist/modules/workspace/workspace.css
+- Site Refresh CSS: https://ui.quizzman.com/qmf/dist/modules/workspace/site-refresh.css
+- Workspace JS: https://ui.quizzman.com/qmf/dist/modules/workspace/workspace.js
 
-## Coding guidelines for agents
-1. Treat qmf.schema.json + module manifests as source of truth (4.0).
-2. Prefer vanilla JS ESM for new modules; do not introduce JSX in core layers.
-3. Use defineEvent / emit / subscribe — no magic string events without schema.
-4. Run doctor (qmf4 doctor) before claiming a module is complete.
-5. Read AI_RULES.md and CONVENTION.md before generating files.
-
-## Crawl policy
-See https://ui.quizzman.com/qmf/robots.txt
-Content-Signal: ai-train=no, search=yes, ai-input=yes
+## Related Quizzman Platforms
+- https://quizzman.com/
+- https://app.quizzman.com/
+- https://study.quizzman.com/
+- https://insight.quizzman.com/
+- https://paper.quizzman.com/
+- https://wiki.quizzman.com/
+- https://calendar.quizzman.com/
+- https://astro.quizzman.com/

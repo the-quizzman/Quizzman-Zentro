@@ -1,69 +1,72 @@
-# Zentro
-> Modular Framework + Runtime for composable Quizzman web apps (tokens, UI, header, chat embed).
-> Formerly QMF (Quizzman Modular Framework). Package scope `@qmf/*` and CDN path `/qmf/` are unchanged.
-> Use this file to discover public documentation for AI agents and crawlers.
+# Quizzman UI (Zentro / QMF)
+> Modular UI Design System, Tokens, Shell Runtime & Component Framework for Quizzman web platforms.
+> Formerly QMF (Quizzman Modular Framework). Package scope `@qmf/*`, CDN root `https://ui.quizzman.com/qmf/`, and `QMF` / `QMFShell` globals remain canonical.
+> All `/qmf/docs/*.md` URLs serve raw UTF-8 Markdown directly to AI agents, LLM fetchers, and crawlers (no JS required). You can also send `Accept: text/markdown` to `https://ui.quizzman.com/`.
 
-## Product
-- Name: Zentro (Modular Framework + Runtime)
-- Short / code: QMF (legacy acronym — still used in `@qmf/*`, `/qmf/`, `QMF` global)
-- CDN home: https://ui.quizzman.com/
-- Docs shell: https://ui.quizzman.com/qmf/docs.html
-- npm packages: `@qmf/core`, `@qmf/tokens`, `@qmf/ui`, `@qmf/header`, `@qmf/chat-embed`
-- Marketing: https://quizzman.com/
+## Current Versions (Updated 2026-12-05)
+- Core & Design System (`@qmf/core`, `@qmf/tokens`, `@qmf/ui`, `@qmf/header`, `@qmf/footer`, `@qmf/auth-shell`): **3.0.1** (`@qmf/loading-screen`: **3.0.2**, `@qmf/seo`: **1.0.0**)
+- Global Shell Runtime (`qmf-shell.js` / `qmf-shell.rev`): **2.2.95**
+- Unified Header (`unified-header.js`): **3.14.3** (Join Overlay **1.0.5**)
+- Legatus Realtime & Inbox SDK (`@qmf/legatus`): **1.4.9**
+- Shared Workspace Module (`modules/workspace/workspace.js` + `site-refresh.js`): **2026-11-08**
+- Next-gen Contract Runtime (`@qmf/runtime`, `@qmf/contract`, `@qmf/events`, `@qmf/inspect`, `@qmf/qmf-cli`): **4.0.0-alpha.1**
+- Live version JSON: https://ui.quizzman.com/qmf/version
 
-## Related Quizzman products (AI discovery)
-- Slide Studio (Markdown slides): https://app.quizzman.com/slide-studio/llms.txt
-- Slide Studio about: https://app.quizzman.com/slide-studio/about
-- App platform: https://app.quizzman.com/
+## Product & Discovery
+- Home: https://ui.quizzman.com/
+- Full LLM index: https://ui.quizzman.com/llms-full.txt
+- API catalog (RFC 9727): https://ui.quizzman.com/.well-known/api-catalog
+- Sitemap: https://ui.quizzman.com/sitemap.xml
+- GitHub: https://github.com/the-quizzman/Quizzman-Zentro
+- Organization: https://quizzman.com/
 
-## Documentation (preferred for AI agents — plain Markdown)
-- Usage / install: https://ui.quizzman.com/qmf/docs/USAGE.md
-- Core API: https://ui.quizzman.com/qmf/docs/API.md
-- Architecture (public): https://ui.quizzman.com/qmf/docs/ARCHITECTURE.md
-- Migration: https://ui.quizzman.com/qmf/docs/MIGRATION.md
-- Header & settings: https://ui.quizzman.com/qmf/docs/header-settings-setup.md
-- Path registry: https://ui.quizzman.com/qmf/docs/paths/
-- QMF 4.0: https://ui.quizzman.com/qmf/docs/v4/README.md
-- AI rules: https://ui.quizzman.com/qmf/docs/v4/AI_RULES.md
-- Full LLM index: https://ui.quizzman.com/qmf/llms-full.txt
-- Docs index JSON: https://ui.quizzman.com/qmf/docs-index.json
-- API index JSON: https://ui.quizzman.com/qmf/api-index.json
-- Components JSON: https://ui.quizzman.com/qmf/components.json
+## Documentation (Plain UTF-8 Markdown — AI-Ready)
+- Usage & CDN Install: https://ui.quizzman.com/qmf/docs/USAGE.md
+- Core API Reference: https://ui.quizzman.com/qmf/docs/API.md
+- Public Architecture: https://ui.quizzman.com/qmf/docs/ARCHITECTURE.md
+- Migration v2 -> v3: https://ui.quizzman.com/qmf/docs/MIGRATION.md
+- Header & Settings Setup: https://ui.quizzman.com/qmf/docs/header-settings-setup.md
+- Path Registry: https://ui.quizzman.com/qmf/docs/paths/
+- QMF 4.0 Overview: https://ui.quizzman.com/qmf/docs/v4/README.md
+- QMF 4.0 Core Spec: https://ui.quizzman.com/qmf/docs/v4/QMF_SPEC.md
+- Contract Spec: https://ui.quizzman.com/qmf/docs/v4/CONTRACT.md
+- AI Coding Rules: https://ui.quizzman.com/qmf/docs/v4/AI_RULES.md
+
+## Machine-Readable Indexes
+- Docs index: https://ui.quizzman.com/qmf/docs-index.json
+- API & packages index: https://ui.quizzman.com/qmf/api-index.json
+- Components catalog: https://ui.quizzman.com/qmf/components.json
 - Search index: https://ui.quizzman.com/qmf/search.json
-- Human docs UI: https://ui.quizzman.com/qmf/docs.html
-- Live demo 4.0: https://ui.quizzman.com/qmf/v4-demo/
+- JSON Schemas: https://ui.quizzman.com/qmf/schemas/index.json
+- Live 4.0 Demo: https://ui.quizzman.com/qmf/v4-demo/
 
-## Quick start (CDN)
+## Quick Start (Live CDN Entries)
 ```html
-<link rel="stylesheet" href="https://ui.quizzman.com/qmf/v3/tokens.css">
-<script src="https://ui.quizzman.com/qmf/v3/qmf.iife.js"></script>
-<script>
-  QMF.init({ appId: 'my-app', debug: true }).then(() => console.log('QMF Ready'));
-</script>
+<link rel="stylesheet" href="https://ui.quizzman.com/qmf/dist/tokens.css">
+<link rel="stylesheet" href="https://ui.quizzman.com/qmf/dist/ui.css">
+<link rel="stylesheet" href="https://ui.quizzman.com/qmf/dist/qmf.css">
+<script src="https://ui.quizzman.com/qmf/dist/modules/shell/qmf-shell.js"></script>
+<script src="https://ui.quizzman.com/qmf/dist/qmf.min.js"></script>
 ```
 
-Stable CDN entries also include:
-- https://ui.quizzman.com/qmf/v3/qmf.min.js
-- https://ui.quizzman.com/qmf/dist/qmf.min.js
-- https://ui.quizzman.com/qmf/assets/
+Additional production CDN modules:
+- Tokens CSS: https://ui.quizzman.com/qmf/dist/tokens.css
+- UI Kit CSS: https://ui.quizzman.com/qmf/dist/ui.css
+- Shell Loader (v2.2.95): https://ui.quizzman.com/qmf/dist/modules/shell/qmf-shell.js
+- Core Bundle (v3.0.1): https://ui.quizzman.com/qmf/dist/qmf.min.js
+- Legatus SDK (v1.4.9): https://ui.quizzman.com/qmf/dist/legatus/legatus.min.js
+- Workspace CSS: https://ui.quizzman.com/qmf/dist/modules/workspace/workspace.css
 
-## What QMF is for
-- Shared design tokens and UI primitives across Quizzman products
-- Dynamic header / settings island
-- Chat embed and modular frontend services
-- Consistent theming for Lab, Wiki, App, Dict, and other subdomains
+## Quizzman Ecosystem Powered by Quizzman UI
+- Quizzman Home: https://quizzman.com/
+- Quizzman App (Workspace & Slide Studio): https://app.quizzman.com/
+- Quizzman Study (HSK & Chinese Learning): https://study.quizzman.com/
+- Quizzman Insight (Zi Wei, BaZi, I Ching, Zodiac): https://insight.quizzman.com/
+- Quizzman Paper (Technical Research & Engines): https://paper.quizzman.com/
+- Quizzman Wiki: https://wiki.quizzman.com/
+- Quizzman Calendar & Astro: https://calendar.quizzman.com/ | https://astro.quizzman.com/
 
-## Related Lab tools that load QMF
-- Lab: https://lab.quizzman.com/llms.txt
-- Lab about I-Ching: https://lab.quizzman.com/tool/about-iching
-- Lab about Calendar: https://lab.quizzman.com/tool/about-calendar
-
-## Crawl policy
-- Allow indexing and AI grounding of `/qmf/docs/*.md`, `docs.html`, `llms.txt`, `sitemap.xml`, and public `v3/` / `dist/` entry assets.
-- Deny internal/source trees: `kernel/`, `services/`, `plugins/`, `scripts/`, `node_modules/`, `_src/`, `*.internal.md`.
-- Content-Signal: ai-train=no, search=yes, ai-input=yes
-- robots.txt: https://ui.quizzman.com/qmf/robots.txt
-- sitemap: https://ui.quizzman.com/qmf/sitemap.xml
-
-## Contact
-https://quizzman.com/
+## Crawl Policy
+- Search indexing and AI grounding/retrieval (`ai-input=yes`, `search=yes`) are explicitly allowed for `/`, `/llms.txt`, `/llms-full.txt`, `/sitemap.xml`, `/.well-known/api-catalog`, `/qmf/docs/*`, JSON indexes, schemas, and public CDN bundles.
+- Model pre-training (`ai-train=no`) is opted out via `Content-Signal`.
+- robots.txt: https://ui.quizzman.com/robots.txt

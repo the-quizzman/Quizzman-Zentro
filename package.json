@@ -1,8 +1,8 @@
 {
   "name": "@qmf/monorepo",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "private": true,
-  "description": "Zentro \u2014 Modular Framework + Runtime by Quizzman.com",
+  "description": "Zentro — Modular Framework + Runtime by Quizzman.com",
   "author": "Quizzman.com",
   "license": "MIT",
   "homepage": "https://ui.quizzman.com/",

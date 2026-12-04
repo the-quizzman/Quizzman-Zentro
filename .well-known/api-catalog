@@ -1,0 +1,45 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://ui.quizzman.com/",
+      "service-desc": [
+        {
+          "href": "https://ui.quizzman.com/qmf/api-index.json",
+          "type": "application/json"
+        },
+        {
+          "href": "https://ui.quizzman.com/qmf/schemas/index.json",
+          "type": "application/schema+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://ui.quizzman.com/llms.txt",
+          "type": "text/plain"
+        },
+        {
+          "href": "https://ui.quizzman.com/llms-full.txt",
+          "type": "text/plain"
+        },
+        {
+          "href": "https://ui.quizzman.com/qmf/docs/API.md",
+          "type": "text/markdown"
+        },
+        {
+          "href": "https://ui.quizzman.com/qmf/docs/USAGE.md",
+          "type": "text/markdown"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://ui.quizzman.com/health",
+          "type": "application/json"
+        },
+        {
+          "href": "https://ui.quizzman.com/qmf/version",
+          "type": "application/json"
+        }
+      ]
+    }
+  ]
+}

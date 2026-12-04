@@ -1,16 +1,19 @@
-# robots.txt — ui.quizzman.com (QMF)
-# Last updated: 2026-07-16
-# Served at https://ui.quizzman.com/robots.txt and /qmf/robots.txt
+# robots.txt — ui.quizzman.com (Quizzman UI / QMF / Zentro)
+# Last updated: 2026-12-05
+# Served at https://ui.quizzman.com/robots.txt and https://ui.quizzman.com/qmf/robots.txt
 #
 # Content-Signal meaning:
-#   ai-train=no   → do not use for model training
-#   search=yes    → allow search engine indexing
-#   ai-input=yes  → allow AI agents to fetch docs for answers (NOT blocked)
+#   ai-train=no   -> do not use for model training
+#   search=yes    -> allow search engine indexing
+#   ai-input=yes  -> allow AI agents & LLM fetchers to read docs for live answers
 
 User-agent: *
 Content-Signal: ai-train=no, search=yes, ai-input=yes
 Allow: /
 Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /sitemap.xml
+Allow: /.well-known/
 Allow: /qmf/
 Allow: /qmf/llms.txt
 Allow: /qmf/llms-full.txt
@@ -25,7 +28,6 @@ Allow: /qmf/docs
 Allow: /qmf/docs.html
 Allow: /qmf/docs/
 Allow: /qmf/sitemap.xml
-Allow: /qmf/index.html
 Allow: /qmf/v3/
 Allow: /qmf/dist/
 Allow: /qmf/assets/
@@ -39,98 +41,76 @@ Disallow: /qmf/_src/
 Disallow: /qmf/docs/*.internal.md
 Disallow: /qmf/docs/*.internal.html
 
-# Search
+# Search Engines
 User-agent: Googlebot
 Allow: /
-Allow: /qmf/
-Allow: /qmf/llms.txt
-Allow: /qmf/docs/
 
 User-agent: Bingbot
 Allow: /
-Allow: /qmf/
-Allow: /qmf/llms.txt
-Allow: /qmf/docs/
+
+User-agent: DuckDuckBot
+Allow: /
 
 # OpenAI
 User-agent: GPTBot
 Allow: /
-Allow: /qmf/
-Allow: /qmf/llms.txt
-Allow: /qmf/docs/
 
 User-agent: ChatGPT-User
 Allow: /
-Allow: /qmf/
-Allow: /qmf/llms.txt
-Allow: /qmf/docs/
 
 User-agent: OAI-SearchBot
 Allow: /
-Allow: /qmf/
-Allow: /qmf/llms.txt
-Allow: /qmf/docs/
 
 # Anthropic
 User-agent: anthropic-ai
 Allow: /
-Allow: /qmf/
-Allow: /qmf/llms.txt
-Allow: /qmf/docs/
 
 User-agent: Claude-Web
 Allow: /
-Allow: /qmf/
-Allow: /qmf/llms.txt
-Allow: /qmf/docs/
 
 User-agent: ClaudeBot
 Allow: /
-Allow: /qmf/
-Allow: /qmf/llms.txt
-Allow: /qmf/docs/
 
-# Other AI
-User-agent: PerplexityBot
-Allow: /
-Allow: /qmf/
-Allow: /qmf/llms.txt
-Allow: /qmf/docs/
-
+# Google AI / Gemini
 User-agent: Google-Extended
 Allow: /
-Allow: /qmf/
-Allow: /qmf/llms.txt
-Allow: /qmf/docs/
+
+User-agent: Google-CloudVertexBot
+Allow: /
+
+User-agent: Gemini-Deep-Research
+Allow: /
+
+# Perplexity / Mistral / DuckAssist / Other AI Agents
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
 
 User-agent: Meta-ExternalAgent
 Allow: /
-Allow: /qmf/
-Allow: /qmf/llms.txt
-Allow: /qmf/docs/
-
-User-agent: CCBot
-Allow: /
-Allow: /qmf/
-Allow: /qmf/llms.txt
-Allow: /qmf/docs/
-
-User-agent: Bytespider
-Allow: /
-Allow: /qmf/
-Allow: /qmf/llms.txt
-Allow: /qmf/docs/
 
 User-agent: Amazonbot
 Allow: /
-Allow: /qmf/
-Allow: /qmf/llms.txt
-Allow: /qmf/docs/
+
+User-agent: Applebot
+Allow: /
 
 User-agent: Applebot-Extended
 Allow: /
-Allow: /qmf/
-Allow: /qmf/llms.txt
-Allow: /qmf/docs/
 
+User-agent: CCBot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+Sitemap: https://ui.quizzman.com/sitemap.xml
 Sitemap: https://ui.quizzman.com/qmf/sitemap.xml

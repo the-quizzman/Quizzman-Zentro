@@ -1,5 +1,19 @@
 # QMF Framework Changelog
 
+## 3.0.1 / Shell 2.2.95 / Header 3.14.3 / Legatus 1.4.9 — 2026-12-05
+
+### SEO, AI Discovery & Portal
+- Fixed `/qmf/docs/*.md` delivery so AI agents (`GPTBot`, `ChatGPT-User`, `OAI-SearchBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`, `Googlebot`, `Bingbot`) and `Accept: text/markdown` clients receive raw UTF-8 Markdown directly with `Vary: Accept, User-Agent` and canonical `Link` headers instead of the empty JS `view.html` shell
+- Added root `/sitemap.xml` (32 live URLs), `/llms-full.txt`, `/.well-known/api-catalog` (RFC 9727), and `Accept: text/markdown` negotiation on `/`
+- Upgraded homepage SEO (`OpenGraph`, `Twitter Card`, `SoftwareSourceCode` + `WebSite` + `BreadcrumbList` JSON-LD), fixed 403/404/502 dead links, and synchronized live versions across portal, `/health`, `/qmf/version`, `llms.txt`, and JSON indexes
+
+### Runtime, Header, Workspace & Legatus (Aug–Dec 2026 Rollup)
+- **Unified Header `3.14.3`**: drill-down mobile drawer, updated product logos (`Study`, `Insight`, `Dictionary`, `Paper`, `Books`), Join Overlay `1.0.5`
+- **QMF Shell `2.2.95`**: fleet soft-reload signal, explicit Consent Mode v2, unified workspace integration
+- **Shared Workspace (`modules/workspace`)**: cross-subdomain directory, `workspace.css`, `site-refresh.css`, and context navigation
+- **Legatus SDK `1.4.9`**: shared cross-tab transport, chronological pagination, activity & inbox components, reconnect notification refetch
+
+
 ## 2.2.42 — 2026-08-26
 
 ### Shell
