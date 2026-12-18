@@ -225,9 +225,9 @@
       esc(config.brandName) +
       '"' +
       ' width="80" height="80" decoding="async"' +
-      ' onerror="this.onerror=null;this.src=\'' +
+      ' data-fallback="' +
       esc(fallback) +
-      '\'">'
+      '">'
     );
   }
 
@@ -371,6 +371,14 @@
         ' qm-load--' +
         (cfg.layout === 'card' ? 'card' : 'fullscreen');
       root.innerHTML = buildFlashcardInner(cfg, logo, this.gradId);
+      var logoEl = root.querySelector('.qm-load__logo[data-fallback]');
+      if (logoEl) {
+        logoEl.addEventListener('error', function onLogoErr() {
+          logoEl.removeEventListener('error', onLogoErr);
+          var fb = logoEl.getAttribute('data-fallback');
+          if (fb && logoEl.src !== fb) logoEl.src = fb;
+        });
+      }
     }
 
     applyPalette(root, cfg);
