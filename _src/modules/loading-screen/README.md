@@ -13,8 +13,8 @@ App splash (`variant: 'flashcard'`) shows the **app logo + brand + wavy path** o
 ## CDN
 
 ```html
-<link rel="stylesheet" href="https://ui.quizzman.com/qmf/dist/modules/loading-screen/loading-screen.css?v=2.1.0">
-<script src="https://ui.quizzman.com/qmf/dist/modules/loading-screen/loading-screen.js?v=2.1.0"></script>
+<link rel="stylesheet" href="https://ui.quizzman.com/qmf/dist/modules/loading-screen/loading-screen.css?v=2.1.1">
+<script src="https://ui.quizzman.com/qmf/dist/modules/loading-screen/loading-screen.js?v=2.1.1"></script>
 ```
 
 ## App splash (flashcard) — recommended for product frontends
@@ -43,7 +43,7 @@ await boot.hide();
 ### Static first paint + CSS variables
 
 ```html
-<link rel="stylesheet" href="…/loading-screen.css?v=2.1.0">
+<link rel="stylesheet" href="…/loading-screen.css?v=2.1.1">
 <style>
   #qm-initial-loading {
     --qm-load-primary: #3F5EFB;
@@ -57,7 +57,7 @@ await boot.hide();
 <div id="qm-initial-loading" class="qm-load qm-load--boot qm-load--fullscreen" role="status">
   <!-- logo / brand / map / msg -->
 </div>
-<script src="…/loading-screen.js?v=2.1.0"></script>
+<script src="…/loading-screen.js?v=2.1.1"></script>
 <script>
   await hideQuizzmanBootLoader({ readyText: 'Ready' });
 </script>

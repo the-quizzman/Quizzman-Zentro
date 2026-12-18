@@ -11,12 +11,12 @@
  *
  * Layout (flashcard): `layout: 'fullscreen'` (default) | `'card'` (legacy opt-in)
  *
- * @version 2.1.0
+ * @version 2.1.1
  */
 (function () {
   'use strict';
 
-  var VERSION = '2.1.0';
+  var VERSION = '2.1.1';
   var CDN_LOGO = 'https://ui.quizzman.com/qmf/assets/logo/quizzman-logo-loading-116.webp';
   var CDN_LOGO_DARK = 'https://ui.quizzman.com/qmf/assets/logo/quizzman-logo-dark-116.webp';
 
