@@ -16,7 +16,7 @@
 (function() {
   'use strict';
 
-  const VERSION = '2.0.8';
+  const VERSION = '2.0.12';
   /* System UI stack — SF Pro on Apple, Segoe on Windows; no Inter-first */
   const FONT_STACK = 'var(--qmf-font-system, -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", sans-serif)';
   const ID_SYS = 'https://id.quizzman.com';
@@ -350,6 +350,7 @@
   /* Solid glyphs, optically centered in the viewBox (Heroicons-style). */
   const ICONS = {
     account: '<svg class="qmf-auth-ico" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-7 9a7 7 0 1 1 14 0H3Z"/></svg>',
+    loginUser: '<svg class="qmf-auth-login__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.25" r="3.5"/><path d="M5.5 19.25a6.5 6.5 0 0 1 13 0"/></svg>',
     settings: '<svg class="qmf-auth-ico" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M7.84 1.804A1 1 0 0 1 8.82 1h2.36a1 1 0 0 1 .98.804l.331 1.652a5.993 5.993 0 0 1 1.585.91l1.55-.572a1 1 0 0 1 1.188.392l1.18 2.044a1 1 0 0 1-.205 1.251l-1.22 1.05c.10.0.1.2.074.81s-.025.54-.074.802l1.22 1.05a1 1 0 0 1 .205 1.251l-1.18 2.044a1 1 0 0 1-1.188.392l-1.55-.572a5.993 5.993 0 0 1-1.585.91l-.331 1.652a1 1 0 0 1-.98.804H8.82a1 1 0 0 1-.98-.804l-.331-1.652a5.993 5.993 0 0 1-1.585-.91l-1.55.572a1 1 0 0 1-1.188-.392l-1.18-2.044a1 1 0 0 1 .205-1.251l1.22-1.05A6.04 6.04 0 0 1 3.357 10c0-.273.025-.54.074-.802l-1.22-1.05a1 1 0 0 1-.205-1.251l1.18-2.044a1 1 0 0 1 1.188-.392l1.55.572a5.993 5.993 0 0 1 1.585-.91l.331-1.652ZM10 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg>',
     logout: '<svg class="qmf-auth-ico" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M3 4.25A2.25 2.25 0 0 1 5.25 2h5.5A2.25 2.25 0 0 1 13 4.25v2a.75.75 0 0 1-1.5 0v-2a.75.75 0 0 0-.75-.75h-5.5a.75.75 0 0 0-.75.75v11.5c0 .192.168.1.5.75h5.5a.75.75 0 0 0 .75-.75v-2a.75.75 0 0 1 1.5 0v2A2.25 2.25 0 0 1 10.75 18h-5.5A2.25 2.25 0 0 1 3 15.75V4.25Z"/><path fill="currentColor" d="M12.288 9.22a.75.75 0 0 1 1.06 0l1.97 1.97a.75.75 0 0 1 0 1.06l-1.97 1.97a.75.75 0 1 1-1.06-1.06l.69-.69H6.75a.75.75 0 0 1 0-1.5h6.228l-.69-.69a.75.75 0 0 1 0-1.06Z"/></svg>',
     chevron: '<svg class="qmf-auth-chevron" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path fill="currentColor" d="M2.7 4.3a.75.75 0 0 1 1.06 0L6 6.54l2.24-2.24a.75.75 0 1 1 1.06 1.06l-2.77 2.77a.75.75 0 0 1-1.06 0L2.7 5.36a.75.75 0 0 1 0-1.06Z"/></svg>',
@@ -446,6 +447,8 @@
       if (login) {
         login.title = lbl.login;
         login.setAttribute('aria-label', lbl.login);
+        const labelEl = login.querySelector('.qmf-auth-login__label');
+        if (labelEl) labelEl.textContent = lbl.login;
       }
 
       const chip = this.elements.chip;
@@ -483,9 +486,10 @@
         if (isQuizzman) {
           document.cookie = `qmf-lang=${encodeURIComponent(lang)}${maxAge}; domain=.quizzman.com`;
           document.cookie = `qmf-lang-src=${encodeURIComponent(src || 'local')}${maxAge}; domain=.quizzman.com`;
+        } else {
+          document.cookie = `qmf-lang=${encodeURIComponent(lang)}${maxAge}`;
+          document.cookie = `qmf-lang-src=${encodeURIComponent(src || 'local')}${maxAge}`;
         }
-        document.cookie = `qmf-lang=${encodeURIComponent(lang)}${maxAge}`;
-        document.cookie = `qmf-lang-src=${encodeURIComponent(src || 'local')}${maxAge}`;
       } catch (e) { /* ignore */ }
     }
 
@@ -511,8 +515,9 @@
         }
         if (isQuizzman) {
           document.cookie = `qmf-theme=${encodeURIComponent(theme)}${maxAge}; domain=.quizzman.com`;
+        } else {
+          document.cookie = `qmf-theme=${encodeURIComponent(theme)}${maxAge}`;
         }
-        document.cookie = `qmf-theme=${encodeURIComponent(theme)}${maxAge}`;
       } catch (e) { /* ignore */ }
     }
 
@@ -615,40 +620,116 @@
         }
 
         .qmf-auth-login {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 7px;
+          height: 36px;
+          padding: 0 13px 0 6px;
+          border-radius: 999px;
+          border: 1px solid rgba(15, 23, 42, 0.11);
+          background: rgba(255, 255, 255, 0.92);
+          color: #18243a;
+          cursor: pointer;
+          font: 650 13px/1 ${FONT_STACK};
+          letter-spacing: -0.01em;
+          white-space: nowrap;
+          text-decoration: none;
+          box-sizing: border-box;
+          box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+          backdrop-filter: blur(14px) saturate(1.35);
+          -webkit-backdrop-filter: blur(14px) saturate(1.35);
+          transition:
+            background 170ms ease,
+            border-color 170ms ease,
+            color 170ms ease,
+            box-shadow 170ms ease,
+            transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .qmf-auth-login__badge {
           display: inline-grid;
           place-items: center;
-          width: 36px;
-          height: 36px;
-          padding: 0;
-          line-height: 0;
-          border-radius: 10px;
-          border: 1px solid rgba(0, 0, 0, 0.12);
-          background: rgba(255, 255, 255, 0.72);
-          color: #1d1d1f;
-          cursor: pointer;
-          font: 600 13px/1 ${FONT_STACK};
-          text-decoration: none;
-          transition: background 0.18s ease, border-color 0.18s ease;
-          backdrop-filter: blur(16px) saturate(1.4);
-          -webkit-backdrop-filter: blur(16px) saturate(1.4);
+          width: 24px;
+          height: 24px;
+          flex: 0 0 24px;
+          border-radius: 999px;
+          background: rgba(11, 87, 208, 0.10);
+          color: var(--qmf-color-primary, #0b57d0);
+          transition: background 170ms ease, color 170ms ease, transform 170ms ease;
         }
+        .qmf-auth-login__ico,
         .qmf-auth-login .qmf-auth-ico {
-          width: 18px;
-          height: 18px;
+          width: 15px;
+          height: 15px;
           margin: 0;
           display: block;
         }
+        .qmf-auth-login__label {
+          display: inline-block;
+          line-height: 1;
+        }
         .qmf-auth-login:hover {
-          background: rgba(0, 0, 0, 0.04);
-          border-color: rgba(0, 0, 0, 0.18);
+          background: rgba(241, 245, 255, 0.96);
+          border-color: rgba(11, 87, 208, 0.30);
+          color: #0b57d0;
+          box-shadow: 0 6px 16px -10px rgba(11, 87, 208, 0.38);
+          transform: translateY(-1px);
         }
-        [data-theme="dark"] .qmf-auth-login {
+        .qmf-auth-login:hover .qmf-auth-login__badge {
+          background: var(--qmf-color-primary, #0b57d0);
+          color: #ffffff;
+        }
+        .qmf-auth-login:active {
+          transform: translateY(0) scale(0.975);
+        }
+        .qmf-auth-login:focus-visible {
+          outline: 2px solid var(--qmf-color-primary, #0b57d0);
+          outline-offset: 2px;
+        }
+        [data-theme="dark"] .qmf-auth-login,
+        body.dark-mode .qmf-auth-login {
           border-color: rgba(255, 255, 255, 0.14);
-          background: rgba(44, 44, 46, 0.72);
-          color: #f5f5f7;
+          background: rgba(255, 255, 255, 0.07);
+          color: #eef2ff;
+          box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
         }
-        [data-theme="dark"] .qmf-auth-login:hover {
-          background: rgba(255, 255, 255, 0.08);
+        [data-theme="dark"] .qmf-auth-login__badge,
+        body.dark-mode .qmf-auth-login__badge {
+          background: rgba(147, 197, 253, 0.15);
+          color: #93c5fd;
+        }
+        [data-theme="dark"] .qmf-auth-login:hover,
+        body.dark-mode .qmf-auth-login:hover {
+          background: rgba(147, 197, 253, 0.14);
+          border-color: rgba(147, 197, 253, 0.36);
+          color: #ffffff;
+          box-shadow: 0 6px 18px -10px rgba(59, 130, 246, 0.55);
+        }
+        [data-theme="dark"] .qmf-auth-login:hover .qmf-auth-login__badge,
+        body.dark-mode .qmf-auth-login:hover .qmf-auth-login__badge {
+          background: #3b82f6;
+          color: #ffffff;
+        }
+        @media (max-width: 640px) {
+          .qmf-auth-login {
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            gap: 0;
+          }
+          .qmf-auth-login__badge {
+            width: 26px;
+            height: 26px;
+            flex-basis: 26px;
+            background: transparent;
+          }
+          .qmf-auth-login__ico {
+            width: 17px;
+            height: 17px;
+          }
+          .qmf-auth-login__label {
+            display: none;
+          }
         }
 
         .qmf-auth-chip {
@@ -1758,7 +1839,7 @@
       a.href = this.getLoginUrl();
       a.title = lbl.login;
       a.setAttribute('aria-label', lbl.login);
-      a.innerHTML = ICONS.account;
+      a.innerHTML = '<span class="qmf-auth-login__badge" aria-hidden="true">' + ICONS.loginUser + '</span><span class="qmf-auth-login__label">' + String(lbl.login || 'Sign in').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])) + '</span>';
       a.addEventListener('click', (e) => {
         const sso = window.QuizzmanSSO || window.QuizzmanAuth;
         if (sso && typeof sso.startLogin === 'function') {
@@ -2240,9 +2321,10 @@
           return localStorage.getItem('qmf-theme') || localStorage.getItem('lab-theme');
         } catch (e) { return null; }
       })();
-      const resolvedTheme = (localTheme && THEMES.has(localTheme))
+      const userChoseTheme = src === 'local';
+      const resolvedTheme = (userChoseTheme && localTheme && THEMES.has(localTheme))
         ? localTheme
-        : (theme && THEMES.has(theme) ? theme : null);
+        : (theme && THEMES.has(theme) ? theme : (localTheme && THEMES.has(localTheme) ? localTheme : null));
 
       if (resolvedTheme) {
         if (theme && localTheme && THEMES.has(localTheme) && localTheme !== theme) {

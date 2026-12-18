@@ -8,7 +8,7 @@
 (function() {
   'use strict';
 
-  const VERSION = '3.14.3';
+  const VERSION = '3.14.10';
   const CDN_BASE = 'https://ui.quizzman.com/qmf/dist/modules/header';
   /* Same origin path as CDN_BASE — avoid dual modules/ vs modules-v3/ caches */
   const CDN_NAV_BASE = CDN_BASE;
@@ -120,7 +120,7 @@ const HEADER_I18N = {
     "desc.challenges": "Thử thách Idiom King",
     "item.tycoon": "Tycoon",
     "desc.tycoon": "Xây khu đô thị tri thức, đổ xúc xắc, quiz đối thủ",
-    "item.vault": "The Vault",
+    "item.vault": "Quiz Heist",
     "desc.vault": "Mở rương, đặt cược, hơn đối thủ trong phòng",
     "item.tuvi": "Tử Vi",
     "desc.tuvi": "Luận giải Tử Vi Đẩu Số",
@@ -241,7 +241,7 @@ const HEADER_I18N = {
     "desc.challenges": "Idiom King challenges",
     "item.tycoon": "Tycoon",
     "desc.tycoon": "Build knowledge districts, roll the die, quiz rivals",
-    "item.vault": "The Vault",
+    "item.vault": "Quiz Heist",
     "desc.vault": "Crack chests, stake cash, outsmart the room",
     "item.tuvi": "Ziwei Doushu",
     "desc.tuvi": "Classical Eastern astrology",
@@ -362,7 +362,7 @@ const HEADER_I18N = {
     "desc.challenges": "成语王挑战",
     "item.tycoon": "Tycoon",
     "desc.tycoon": "建造知识城区，掷骰答题对决",
-    "item.vault": "The Vault",
+    "item.vault": "Quiz Heist",
     "desc.vault": "开宝箱、下注对决、智胜全场",
     "item.tuvi": "紫微斗数",
     "desc.tuvi": "传统命理与星盘推演",
@@ -483,7 +483,7 @@ const HEADER_I18N = {
     "desc.challenges": "成語王挑戰",
     "item.tycoon": "Tycoon",
     "desc.tycoon": "建造知識城區，擲骰答題對決",
-    "item.vault": "The Vault",
+    "item.vault": "Quiz Heist",
     "desc.vault": "開寶箱、下注對決、智勝全場",
     "item.tuvi": "紫微斗數",
     "desc.tuvi": "傳統命理與星盤推演",
@@ -586,7 +586,7 @@ const HEADER_I18N = {
     "desc.challenges": "成語王チャレンジ",
     "item.tycoon": "Tycoon",
     "desc.tycoon": "知識街区を築き、サイコロで対戦",
-    "item.vault": "The Vault",
+    "item.vault": "Quiz Heist",
     "desc.vault": "宝箱を開け、賭けて部屋を出し抜け",
     "item.present": "プレゼンテーション",
     "desc.present": "スライドを表示してリアルタイムで交流"
@@ -675,7 +675,7 @@ const HEADER_I18N = {
     "desc.challenges": "성어왕 챌린지",
     "item.tycoon": "Tycoon",
     "desc.tycoon": "지식 구역을 짓고 주사위로 대결",
-    "item.vault": "The Vault",
+    "item.vault": "Quiz Heist",
     "desc.vault": "상자를 열고 판돈을 걸어 방을 제압",
     "item.present": "프레젠테이션",
     "desc.present": "슬라이드 발표 및 실시간 참여"
@@ -764,7 +764,7 @@ const HEADER_I18N = {
     "desc.challenges": "Défis Idiom King",
     "item.tycoon": "Tycoon",
     "desc.tycoon": "Construisez des quartiers, lancez le dé, quizez vos rivaux",
-    "item.vault": "The Vault",
+    "item.vault": "Quiz Heist",
     "desc.vault": "Ouvrez les coffres, misez, déjouez la salle",
     "item.present": "Présentation",
     "desc.present": "Présenter des diapositives et interagir en direct"
@@ -853,7 +853,7 @@ const HEADER_I18N = {
     "desc.challenges": "Idiom-King-Herausforderungen",
     "item.tycoon": "Tycoon",
     "desc.tycoon": "Bezirke bauen, würfeln, Rivalen quizen",
-    "item.vault": "The Vault",
+    "item.vault": "Quiz Heist",
     "desc.vault": "Truhen knacken, Einsatz setzen, den Raum überlisten",
     "item.present": "Präsentieren",
     "desc.present": "Folien präsentieren und live interagieren"
@@ -942,7 +942,7 @@ const HEADER_I18N = {
     "desc.challenges": "Desafíos Idiom King",
     "item.tycoon": "Tycoon",
     "desc.tycoon": "Construye distritos, lanza el dado, reta a rivales",
-    "item.vault": "The Vault",
+    "item.vault": "Quiz Heist",
     "desc.vault": "Abre cofres, apuesta y supera a la sala",
     "item.present": "Presentación",
     "desc.present": "Presentar diapositivas e interactuar en directo"
@@ -1031,7 +1031,7 @@ const HEADER_I18N = {
     "desc.challenges": "ความท้าทาย Idiom King",
     "item.tycoon": "Tycoon",
     "desc.tycoon": "สร้างย่านความรู้ ทอยลูกเต๋า แข่งควิซ",
-    "item.vault": "The Vault",
+    "item.vault": "Quiz Heist",
     "desc.vault": "เปิดหีบ วางเดิมพัน เอาชนะห้อง",
     "item.present": "นำเสนอ",
     "desc.present": "นำเสนอสไลด์และโต้ตอบแบบสด"
@@ -1120,7 +1120,7 @@ const HEADER_I18N = {
     "desc.challenges": "Desafios Idiom King",
     "item.tycoon": "Tycoon",
     "desc.tycoon": "Construa distritos, role o dado, desafie rivais",
-    "item.vault": "The Vault",
+    "item.vault": "Quiz Heist",
     "desc.vault": "Abra baús, aposte e supere a sala",
     "item.present": "Apresentação",
     "desc.present": "Apresentar slides e interagir ao vivo"
@@ -1309,8 +1309,9 @@ const HEADER_I18N = {
       }
       if (isQuizzman) {
         document.cookie = name + '=' + encodeURIComponent(value) + maxAge + '; domain=.quizzman.com';
+      } else {
+        document.cookie = name + '=' + encodeURIComponent(value) + maxAge;
       }
-      document.cookie = name + '=' + encodeURIComponent(value) + maxAge;
     } catch (e) { /* ignore */ }
   }
 
@@ -1569,7 +1570,7 @@ const HEADER_I18N = {
   let joinOverlayLoader = null;
 
   function navIcon(name) {
-    const iconName = {"wiki": "wiki-20261024-6978f8b0df", "dictionary": "dictionary-20261024-88e90bbf6c", "jck": "jck-20261024-81e49dee08"}[name] || name;
+    const iconName = {"arena": "arena-20261217-quizheist", "bazi": "bazi-20261119-354637a799", "ziwei": "ziwei-20261119-1a260996cf", "wiki": "wiki-20261024-6978f8b0df", "dictionary": "dictionary-20261024-88e90bbf6c", "jck": "jck-20261024-81e49dee08"}[name] || name;
     const base = NAV_ICON_BASE + '/' + iconName;
     return {
       iconImg: base + '-40.png?v=' + NAV_ICON_VER,
@@ -1679,7 +1680,7 @@ const HEADER_I18N = {
           // Create
           { id: 'quiz-editor', labelKey: 'item.quiz-editor', descKey: 'desc.quiz-editor', groupKey: 'group.create', label: ht('item.quiz-editor'), description: ht('desc.quiz-editor'), group: ht('group.create'), href: 'https://app.quizzman.com/quiz-editor/', ...navIcon('quiz-editor') },
           { id: 'slide-studio', labelKey: 'item.slide-studio', descKey: 'desc.slide-studio', groupKey: 'group.create', label: ht('item.slide-studio'), description: ht('desc.slide-studio'), group: ht('group.create'), href: 'https://app.quizzman.com/slide-studio/', ...navIcon('slide-studio') },
-          { id: 'assignment', labelKey: 'item.assignment', descKey: 'desc.assignment', groupKey: 'group.create', label: ht('item.assignment'), description: ht('desc.assignment'), group: ht('group.create'), href: 'https://app.quizzman.com/assignment/', ...navIcon('assignment') },
+          { id: 'assignment', labelKey: 'item.assignment', descKey: 'desc.assignment', groupKey: 'group.create', label: ht('item.assignment'), description: ht('desc.assignment'), group: ht('group.create'), href: 'https://lib.quizzman.com/my-resources/assignments', ...navIcon('assignment') },
           // Teach
           { id: 'classroom', labelKey: 'item.classroom', descKey: 'desc.classroom', groupKey: 'group.teach', label: ht('item.classroom'), description: ht('desc.classroom'), group: ht('group.teach'), href: 'https://class.quizzman.com', ...navIcon('classroom') },
           { id: 'library', labelKey: 'item.library', descKey: 'desc.library', groupKey: 'group.teach', label: ht('item.library'), description: ht('desc.library'), group: ht('group.teach'), href: 'https://lib.quizzman.com', ...navIcon('library') },
@@ -1691,7 +1692,7 @@ const HEADER_I18N = {
           // Research & Tools
           { id: 'insight-portal', labelKey: 'item.lab', descKey: 'desc.lab', groupKey: 'group.research_tools', label: ht('item.lab', 'Quizzman Insight'), description: ht('desc.lab'), group: ht('group.research_tools'), href: 'https://insight.quizzman.com', ...navIcon('eastern-lab') },
           { id: 'astro', labelKey: 'item.astro', descKey: 'desc.astro', groupKey: 'group.research_tools', label: ht('item.astro'), description: ht('desc.astro'), group: ht('group.research_tools'), href: 'https://astro.quizzman.com', ...navIcon('astro') },
-          { id: 'calendar', labelKey: 'item.calendar', descKey: 'desc.calendar', groupKey: 'group.research_tools', label: ht('item.calendar'), description: ht('desc.calendar'), group: ht('group.research_tools'), href: 'https://insight.quizzman.com/tool/calendar-converter', ...navIcon('calendar') },
+          { id: 'calendar', labelKey: 'item.calendar', descKey: 'desc.calendar', groupKey: 'group.research_tools', label: ht('item.calendar'), description: ht('desc.calendar'), group: ht('group.research_tools'), href: 'https://calendar.quizzman.com', ...navIcon('calendar') },
         ],
       },
       {
@@ -1755,7 +1756,7 @@ const HEADER_I18N = {
           { id: 'vedic', labelKey: 'item.vedic', descKey: 'desc.vedic', groupKey: 'group.astrology', label: ht('item.vedic'), description: ht('desc.vedic'), group: ht('group.astrology'), href: 'https://insight.quizzman.com/vedic', ...navIcon('vedic') },
           { id: 'tarot', labelKey: 'item.tarot', descKey: 'desc.tarot', groupKey: 'group.astrology', label: ht('item.tarot'), description: ht('desc.tarot'), group: ht('group.astrology'), href: 'https://insight.quizzman.com/tarot', ...navIcon('tarot') },
           // Time & Cosmos
-          { id: 'calendar', labelKey: 'item.calendar', descKey: 'desc.calendar', groupKey: 'group.time_cosmos', label: ht('item.calendar'), description: ht('desc.calendar'), group: ht('group.time_cosmos'), href: 'https://insight.quizzman.com/tool/calendar-converter', ...navIcon('calendar') },
+          { id: 'calendar', labelKey: 'item.calendar', descKey: 'desc.calendar', groupKey: 'group.time_cosmos', label: ht('item.calendar'), description: ht('desc.calendar'), group: ht('group.time_cosmos'), href: 'https://calendar.quizzman.com', ...navIcon('calendar') },
           { id: 'astro', labelKey: 'item.astro', descKey: 'desc.astro', groupKey: 'group.time_cosmos', label: ht('item.astro'), description: ht('desc.astro'), group: ht('group.time_cosmos'), href: 'https://astro.quizzman.com', ...navIcon('astro') },
         ],
       },
@@ -2199,7 +2200,7 @@ const HEADER_I18N = {
           { id: 'zodiac-sign', labelKey: 'item.zodiac-sign', descKey: 'desc.zodiac-sign', label: ht('item.zodiac-sign', 'Cung Hoàng Đạo'), description: ht('desc.zodiac-sign'), href: 'https://insight.quizzman.com/zodiac-sign', ...navIcon('zodiac-sign') },
           { id: 'vedic', labelKey: 'item.vedic', descKey: 'desc.vedic', label: ht('item.vedic', 'Vedic'), description: ht('desc.vedic'), href: 'https://insight.quizzman.com/vedic', ...navIcon('vedic') },
           { id: 'tarot', labelKey: 'item.tarot', descKey: 'desc.tarot', label: ht('item.tarot', 'Tarot'), description: ht('desc.tarot'), href: 'https://insight.quizzman.com/tarot', ...navIcon('tarot') },
-          { id: 'calendar', labelKey: 'item.calendar', descKey: 'desc.calendar', label: ht('item.calendar', 'Calendar'), description: ht('desc.calendar'), href: 'https://insight.quizzman.com/tool/calendar-converter', ...navIcon('calendar') },
+          { id: 'calendar', labelKey: 'item.calendar', descKey: 'desc.calendar', label: ht('item.calendar', 'Calendar'), description: ht('desc.calendar'), href: 'https://calendar.quizzman.com', ...navIcon('calendar') },
           { id: 'astro', labelKey: 'item.astro', descKey: 'desc.astro', label: ht('item.astro', 'Astro'), description: ht('desc.astro'), href: 'https://astro.quizzman.com', ...navIcon('astro') },
         ],
       },
@@ -2214,7 +2215,7 @@ const HEADER_I18N = {
           { id: 'pikahans', labelKey: 'item.practice', descKey: 'desc.practice', label: ht('item.practice', 'Pikahans'), description: ht('desc.practice'), href: 'https://play.quizzman.com/pikahans', ...navIcon('pikahans') },
           { id: 'idiom-king', labelKey: 'item.challenges', descKey: 'desc.challenges', label: ht('item.challenges', 'Idiom King'), description: ht('desc.challenges'), href: 'https://play.quizzman.com/idiom-king', ...navIcon('idiom-king') },
           { id: 'tycoon', labelKey: 'item.tycoon', descKey: 'desc.tycoon', label: ht('item.tycoon', 'Tycoon'), description: ht('desc.tycoon'), href: 'https://play.quizzman.com/tycoon', ...navIcon('tycoon') },
-          { id: 'vault', labelKey: 'item.vault', descKey: 'desc.vault', label: ht('item.vault', 'The Vault'), description: ht('desc.vault'), href: 'https://play.quizzman.com/arena', ...navIcon('arena') },
+          { id: 'vault', labelKey: 'item.vault', descKey: 'desc.vault', label: ht('item.vault', 'Quiz Heist'), description: ht('desc.vault'), href: 'https://play.quizzman.com/arena', ...navIcon('arena') },
         ],
       },
       {
@@ -2226,7 +2227,7 @@ const HEADER_I18N = {
           { id: 'classroom', labelKey: 'item.classroom', descKey: 'desc.classroom', label: ht('item.classroom', 'Class'), description: ht('desc.classroom'), href: 'https://class.quizzman.com', ...navIcon('classroom') },
           { id: 'slide-studio', labelKey: 'item.slide-studio', descKey: 'desc.slide-studio', label: ht('item.slide-studio', 'Slide Studio'), description: ht('desc.slide-studio'), href: 'https://app.quizzman.com/slide-studio/', ...navIcon('slide-studio') },
           { id: 'library', labelKey: 'item.library', descKey: 'desc.library', label: ht('item.library', 'Library'), description: ht('desc.library'), href: 'https://lib.quizzman.com', ...navIcon('library') },
-          { id: 'assignment', labelKey: 'item.assignment', descKey: 'desc.assignment', label: ht('item.assignment', 'Assignment'), description: ht('desc.assignment'), href: 'https://app.quizzman.com/assignment/', ...navIcon('assignment') },
+          { id: 'assignment', labelKey: 'item.assignment', descKey: 'desc.assignment', label: ht('item.assignment', 'Assignment'), description: ht('desc.assignment'), href: 'https://lib.quizzman.com/my-resources/assignments', ...navIcon('assignment') },
         ],
       },
       {
@@ -2237,7 +2238,7 @@ const HEADER_I18N = {
         children: [
           { id: 'slide-studio', labelKey: 'item.slide-studio', descKey: 'desc.slide-studio', label: ht('item.slide-studio', 'Slide Studio'), description: ht('desc.slide-studio'), href: 'https://app.quizzman.com/slide-studio/', ...navIcon('slide-studio') },
           { id: 'quiz-editor', labelKey: 'item.quiz-editor', descKey: 'desc.quiz-editor', label: ht('item.quiz-editor', 'Quiz Editor'), description: ht('desc.quiz-editor'), href: 'https://app.quizzman.com/quiz-editor/', ...navIcon('quiz-editor') },
-          { id: 'assignment', labelKey: 'item.assignment', descKey: 'desc.assignment', label: ht('item.assignment', 'Assignment'), description: ht('desc.assignment'), href: 'https://app.quizzman.com/assignment/', ...navIcon('assignment') },
+          { id: 'assignment', labelKey: 'item.assignment', descKey: 'desc.assignment', label: ht('item.assignment', 'Assignment'), description: ht('desc.assignment'), href: 'https://lib.quizzman.com/my-resources/assignments', ...navIcon('assignment') },
         ],
       },
     ];
@@ -3440,6 +3441,71 @@ const HEADER_I18N = {
 
     bindNavDropdowns() {
       if (!this.headerEl) return;
+
+      if (!this._navPointerBound) {
+        this._navPointerBound = true;
+        this._navPointerHistory = [];
+        this._navOpenTimer = null;
+        this._navOpenTarget = null;
+        this._navCloseTimer = null;
+        this._onNavPointerMove = (e) => {
+          if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+          const now = Date.now();
+          this._navPointerHistory.push({ x: e.clientX, y: e.clientY, t: now });
+          while (this._navPointerHistory.length > 6 || (this._navPointerHistory.length > 2 && now - this._navPointerHistory[0].t > 260)) {
+            this._navPointerHistory.shift();
+          }
+        };
+        document.addEventListener('pointermove', this._onNavPointerMove, { passive: true });
+      }
+
+      const clearNavTimers = () => {
+        if (this._navOpenTimer) {
+          clearTimeout(this._navOpenTimer);
+          this._navOpenTimer = null;
+          this._navOpenTarget = null;
+        }
+        if (this._navCloseTimer) {
+          clearTimeout(this._navCloseTimer);
+          this._navCloseTimer = null;
+        }
+      };
+
+      const pointInTriangle = (px, py, ax, ay, bx, by, cx, cy) => {
+        const s1 = (px - bx) * (ay - by) - (ax - bx) * (py - by);
+        const s2 = (px - cx) * (by - cy) - (bx - cx) * (py - cy);
+        const s3 = (px - ax) * (cy - ay) - (cx - ax) * (py - ay);
+        const hasNeg = s1 < 0 || s2 < 0 || s3 < 0;
+        const hasPos = s1 > 0 || s2 > 0 || s3 > 0;
+        return !(hasNeg && hasPos);
+      };
+
+      const isMovingTowardOpenMega = (curX, curY) => {
+        const currentOpen = this.openDropdown;
+        if (!currentOpen) return false;
+        const openMega = currentOpen.querySelector('.lab-header__mega');
+        if (!openMega) return false;
+        const rect = openMega.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return false;
+
+        const hist = this._navPointerHistory || [];
+        const prev = hist.length >= 2 ? hist[0] : hist[hist.length - 1];
+        if (!prev) return false;
+
+        const dy = curY - prev.y;
+        // Must be moving downward toward the open mega panel
+        if (dy <= 1.5) return false;
+        const pad = 18;
+        const leftX = rect.left - pad;
+        const rightX = rect.right + pad;
+        const targetY = rect.top + 6;
+        if (pointInTriangle(curX, curY, prev.x, prev.y, leftX, targetY, rightX, targetY)) {
+          return true;
+        }
+        // Extra diagonal comfort band when cursor is directly above the open mega panel moving downward
+        return curX >= leftX && curX <= rightX && curY < rect.top + 12;
+      };
+
       this.headerEl.querySelectorAll('.lab-header__nav-item--dropdown').forEach((item) => {
         if (item.dataset.qmfNavBound === '1') return;
         item.dataset.qmfNavBound = '1';
@@ -3467,7 +3533,10 @@ const HEADER_I18N = {
         };
 
         const open = () => {
-          this.closeAllDropdowns();
+          clearNavTimers();
+          if (this.openDropdown && this.openDropdown !== item) {
+            this.closeAllDropdowns();
+          }
           item.classList.add('is-open');
           trigger?.setAttribute('aria-expanded', 'true');
           this.openDropdown = item;
@@ -3480,24 +3549,81 @@ const HEADER_I18N = {
           if (this.openDropdown === item) this.openDropdown = null;
         };
 
+        const scheduleClose = (delay = 180) => {
+          if (this._navCloseTimer) clearTimeout(this._navCloseTimer);
+          this._navCloseTimer = setTimeout(() => {
+            this._navCloseTimer = null;
+            if (this.openDropdown !== item) return;
+            if (trigger?.matches(':hover') || dropdown?.matches(':hover')) return;
+            close();
+          }, delay);
+        };
+
         trigger?.addEventListener('click', (e) => {
           e.preventDefault();
           e.stopPropagation();
+          clearNavTimers();
           if (item.classList.contains('is-open')) close();
           else open();
         });
 
-        item.addEventListener('mouseenter', () => {
-          if (window.matchMedia('(hover: hover)').matches) open();
+        // Open ONLY when entering the actual trigger button (never from hovering empty page areas below header)
+        trigger?.addEventListener('mouseenter', (e) => {
+          if (!window.matchMedia('(hover: hover)').matches) return;
+          if (this.openDropdown === item) {
+            if (this._navCloseTimer) {
+              clearTimeout(this._navCloseTimer);
+              this._navCloseTimer = null;
+            }
+            return;
+          }
+          if (this._navOpenTimer) {
+            clearTimeout(this._navOpenTimer);
+            this._navOpenTimer = null;
+          }
+          let delay = 85;
+          if (this.openDropdown && this.openDropdown !== item) {
+            delay = isMovingTowardOpenMega(e.clientX, e.clientY) ? 280 : 65;
+          }
+          this._navOpenTarget = item;
+          this._navOpenTimer = setTimeout(() => {
+            this._navOpenTimer = null;
+            this._navOpenTarget = null;
+            if (trigger.matches(':hover')) open();
+          }, delay);
         });
 
-        item.addEventListener('mouseleave', () => {
-          if (window.matchMedia('(hover: hover)').matches) close();
+        trigger?.addEventListener('mouseleave', () => {
+          if (!window.matchMedia('(hover: hover)').matches) return;
+          if (this._navOpenTarget === item && this._navOpenTimer) {
+            clearTimeout(this._navOpenTimer);
+            this._navOpenTimer = null;
+            this._navOpenTarget = null;
+          }
+          if (this.openDropdown === item) {
+            scheduleClose(180);
+          }
         });
 
-        item.addEventListener('focusin', () => open());
+        // Entering an ALREADY-OPEN mega panel cancels both close & any deferred switch to a sibling trigger
+        dropdown?.addEventListener('mouseenter', () => {
+          if (!item.classList.contains('is-open')) return;
+          clearNavTimers();
+        });
+
+        dropdown?.addEventListener('mouseleave', () => {
+          if (!window.matchMedia('(hover: hover)').matches) return;
+          if (this.openDropdown === item) {
+            scheduleClose(160);
+          }
+        });
+
+        // Keyboard focus opens cleanly without fighting mouse hover/click
+        trigger?.addEventListener('focusin', () => {
+          if (trigger.matches(':focus-visible')) open();
+        });
         item.addEventListener('focusout', (e) => {
-          if (!item.contains(e.relatedTarget)) close();
+          if (!item.contains(e.relatedTarget) && this.openDropdown === item) close();
         });
 
         trigger?.addEventListener('keydown', (e) => {
@@ -3741,6 +3867,15 @@ const HEADER_I18N = {
     }
 
     closeAllDropdowns() {
+      if (this._navOpenTimer) {
+        clearTimeout(this._navOpenTimer);
+        this._navOpenTimer = null;
+        this._navOpenTarget = null;
+      }
+      if (this._navCloseTimer) {
+        clearTimeout(this._navCloseTimer);
+        this._navCloseTimer = null;
+      }
       if (!this.headerEl) return;
       this.headerEl.querySelectorAll('.lab-header__nav-item--dropdown.is-open').forEach((item) => {
         item.classList.remove('is-open');

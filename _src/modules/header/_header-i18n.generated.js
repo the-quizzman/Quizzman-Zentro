@@ -84,7 +84,7 @@ const HEADER_I18N = {
     "desc.challenges": "Thử thách Idiom King",
     "item.tycoon": "Tycoon",
     "desc.tycoon": "Xây khu đô thị tri thức, đổ xúc xắc, quiz đối thủ",
-    "item.vault": "The Vault",
+    "item.vault": "Quiz Heist",
     "desc.vault": "Mở rương, đặt cược, hơn đối thủ trong phòng"
   },
   "en": {
@@ -171,7 +171,7 @@ const HEADER_I18N = {
     "desc.challenges": "Idiom King challenges",
     "item.tycoon": "Tycoon",
     "desc.tycoon": "Build knowledge districts, roll the die, quiz rivals",
-    "item.vault": "The Vault",
+    "item.vault": "Quiz Heist",
     "desc.vault": "Crack chests, stake cash, outsmart the room"
   },
   "zh": {
@@ -258,7 +258,7 @@ const HEADER_I18N = {
     "desc.challenges": "成语王挑战",
     "item.tycoon": "Tycoon",
     "desc.tycoon": "建造知识城区，掷骰答题对决",
-    "item.vault": "The Vault",
+    "item.vault": "Quiz Heist",
     "desc.vault": "开宝箱、下注对决、智胜全场"
   },
   "zht": {
@@ -345,7 +345,7 @@ const HEADER_I18N = {
     "desc.challenges": "成語王挑戰",
     "item.tycoon": "Tycoon",
     "desc.tycoon": "建造知識城區，擲骰答題對決",
-    "item.vault": "The Vault",
+    "item.vault": "Quiz Heist",
     "desc.vault": "開寶箱、下注對決、智勝全場"
   },
   "jp": {
@@ -432,7 +432,7 @@ const HEADER_I18N = {
     "desc.challenges": "成語王チャレンジ",
     "item.tycoon": "Tycoon",
     "desc.tycoon": "知識街区を築き、サイコロで対戦",
-    "item.vault": "The Vault",
+    "item.vault": "Quiz Heist",
     "desc.vault": "宝箱を開け、賭けて部屋を出し抜け"
   },
   "kr": {
@@ -519,7 +519,7 @@ const HEADER_I18N = {
     "desc.challenges": "성어왕 챌린지",
     "item.tycoon": "Tycoon",
     "desc.tycoon": "지식 구역을 짓고 주사위로 대결",
-    "item.vault": "The Vault",
+    "item.vault": "Quiz Heist",
     "desc.vault": "상자를 열고 판돈을 걸어 방을 제압"
   },
   "fr": {
@@ -606,7 +606,7 @@ const HEADER_I18N = {
     "desc.challenges": "Défis Idiom King",
     "item.tycoon": "Tycoon",
     "desc.tycoon": "Construisez des quartiers, lancez le dé, quizez vos rivaux",
-    "item.vault": "The Vault",
+    "item.vault": "Quiz Heist",
     "desc.vault": "Ouvrez les coffres, misez, déjouez la salle"
   },
   "de": {
@@ -693,7 +693,7 @@ const HEADER_I18N = {
     "desc.challenges": "Idiom-King-Herausforderungen",
     "item.tycoon": "Tycoon",
     "desc.tycoon": "Bezirke bauen, würfeln, Rivalen quizen",
-    "item.vault": "The Vault",
+    "item.vault": "Quiz Heist",
     "desc.vault": "Truhen knacken, Einsatz setzen, den Raum überlisten"
   },
   "es": {
@@ -780,7 +780,7 @@ const HEADER_I18N = {
     "desc.challenges": "Desafíos Idiom King",
     "item.tycoon": "Tycoon",
     "desc.tycoon": "Construye distritos, lanza el dado, reta a rivales",
-    "item.vault": "The Vault",
+    "item.vault": "Quiz Heist",
     "desc.vault": "Abre cofres, apuesta y supera a la sala"
   },
   "th": {
@@ -867,7 +867,7 @@ const HEADER_I18N = {
     "desc.challenges": "ความท้าทาย Idiom King",
     "item.tycoon": "Tycoon",
     "desc.tycoon": "สร้างย่านความรู้ ทอยลูกเต๋า แข่งควิซ",
-    "item.vault": "The Vault",
+    "item.vault": "Quiz Heist",
     "desc.vault": "เปิดหีบ วางเดิมพัน เอาชนะห้อง"
   },
   "pt": {
@@ -954,7 +954,7 @@ const HEADER_I18N = {
     "desc.challenges": "Desafios Idiom King",
     "item.tycoon": "Tycoon",
     "desc.tycoon": "Construa distritos, role o dado, desafie rivais",
-    "item.vault": "The Vault",
+    "item.vault": "Quiz Heist",
     "desc.vault": "Abra baús, aposte e supere a sala"
   }
 };

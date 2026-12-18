@@ -3,15 +3,20 @@
  * Prefer explicit data.url*; fall back by known id fields / event hints.
  */
 
+import { activityKind } from "./activity.js";
+
 const APP = "https://app.quizzman.com";
 const STUDY = "https://study.quizzman.com";
 const CLASS = "https://class.quizzman.com";
+const LIBRARY = "https://lib.quizzman.com";
+const LIBRARY_QUIZ_EVENTS = new Set(["library.quiz.used", "library.quiz.liked", "library.quiz.thanked", "library.quiz.saved"]);
 
 const ALLOWED_HOST_SUFFIXES = [".quizzman.com"];
 const ALLOWED_HOSTS = new Set([
   "quizzman.com",
   "www.quizzman.com",
   "app.quizzman.com",
+  "lib.quizzman.com",
   "study.quizzman.com",
   "hsk.quizzman.com",
   "class.quizzman.com",
@@ -63,7 +68,9 @@ export function sanitizeDeepLink(url) {
   // Same-origin relative path
   if (raw.startsWith("/") && !raw.startsWith("//")) {
     try {
-      return new URL(raw, window.location.origin).href;
+      const origin = window.location.origin;
+      const target = new URL(raw, origin);
+      return target.origin === origin ? target.href : null;
     } catch {
       return null;
     }
@@ -87,9 +94,66 @@ export function sanitizeDeepLink(url) {
  * @param {object} item — inbox / realtime notification
  * @returns {string|null}
  */
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function libraryAssignmentsUrl(assignmentId) {
+  const target = new URL("/my-resources/assignments", LIBRARY);
+  if (assignmentId && UUID_RE.test(assignmentId)) {
+    target.searchParams.set("assignment", assignmentId);
+  }
+  return target.href;
+}
+
+function normalizeResolvedUrl(safeUrl, item, data, assignmentId) {
+  let parsed;
+  try {
+    parsed = new URL(safeUrl);
+  } catch {
+    return safeUrl;
+  }
+  const host = parsed.hostname.toLowerCase();
+  const path = parsed.pathname || "/";
+  const ev = String(item?.event_type || data.event_type || data.eventType || "").toLowerCase();
+  const isLegacyAssignmentUrl =
+    host === "app.quizzman.com" && /^\/assignment(?:s)?(?:\/|$)/i.test(path);
+  const isHomeworkProgressOnApp =
+    host === "app.quizzman.com" &&
+    (ev === "homework.progress" ||
+      ev.startsWith("play.homework.") ||
+      ev.startsWith("homework.attempt.") ||
+      ev.startsWith("assignment.progress"));
+
+  if (isLegacyAssignmentUrl || isHomeworkProgressOnApp) {
+    const paramId = firstString(
+      parsed.searchParams.get("assignmentId"),
+      parsed.searchParams.get("assignment"),
+      parsed.searchParams.get("id"),
+      assignmentId
+    );
+    return libraryAssignmentsUrl(paramId);
+  }
+  return safeUrl;
+}
+
 export function resolveNotificationUrl(item) {
   if (!item) return null;
   const data = asRecord(item.data);
+  const quizId = firstString(data.quiz_id, data.quizId, data.quiz);
+  const event = firstString(item.event_type, data.event_type, data.eventType);
+  if (LIBRARY_QUIZ_EVENTS.has(event) && /^[a-z0-9][a-z0-9_.-]{0,159}$/i.test(quizId || "")) {
+    const target = new URL("/my-resources/shared", LIBRARY);
+    target.searchParams.set("quiz", quizId);
+    if (event !== "library.quiz.used") target.searchParams.set("tab", "engagement");
+    return target.href;
+  }
+  const assignmentId = firstString(
+    data.assignment_id,
+    data.assignmentId,
+    data.homework_id,
+    data.homeworkId,
+    data.aggregateId,
+    data.aggregate_id
+  );
   const explicit = firstString(
     data.url,
     data.href,
@@ -107,23 +171,16 @@ export function resolveNotificationUrl(item) {
   );
   if (explicit) {
     const safe = sanitizeDeepLink(explicit);
-    if (safe) return safe;
+    if (safe) return normalizeResolvedUrl(safe, item, data, assignmentId);
   }
 
-  const quizId = firstString(data.quiz_id, data.quizId, data.quiz);
+  if (activityKind(item) === "system") return embeddedLink(item);
+
   const projectId = firstString(
     data.project_id,
     data.projectId,
     data.slide_id,
     data.slideId
-  );
-  const assignmentId = firstString(
-    data.assignment_id,
-    data.assignmentId,
-    data.homework_id,
-    data.homeworkId,
-    data.aggregateId,
-    data.aggregate_id
   );
   const examId = firstString(data.exam_id, data.examId, data.examID);
   const inviteCode = firstString(data.invite_code, data.inviteCode, data.code);
@@ -134,6 +191,20 @@ export function resolveNotificationUrl(item) {
       return sanitizeDeepLink(
         `${STUDY}/exam-result-v3?examID=${encodeURIComponent(examId)}`
       );
+    }
+  }
+
+  if (assignmentId || hint.includes("assignment") || hint.includes("homework")) {
+    if (assignmentId) {
+      return sanitizeDeepLink(libraryAssignmentsUrl(assignmentId));
+    }
+    if (inviteCode) {
+      return sanitizeDeepLink(
+        `https://play.quizzman.com/homework/${encodeURIComponent(inviteCode)}`
+      );
+    }
+    if (hint.includes("homework") || hint.includes("assignment")) {
+      return sanitizeDeepLink(libraryAssignmentsUrl(null));
     }
   }
 
@@ -153,23 +224,11 @@ export function resolveNotificationUrl(item) {
     if (hint.includes("slide")) return sanitizeDeepLink(`${APP}/slide-studio/`);
   }
 
-  if (assignmentId || hint.includes("assignment") || hint.includes("homework")) {
-    if (assignmentId) {
-      return sanitizeDeepLink(
-        `${APP}/assignment/assignments?assignmentId=${encodeURIComponent(assignmentId)}`
-      );
-    }
-    if (inviteCode) {
-      return sanitizeDeepLink(
-        `https://play.quizzman.com/homework/${encodeURIComponent(inviteCode)}`
-      );
-    }
-    if (hint.includes("homework") || hint.includes("assignment")) {
-      return sanitizeDeepLink(`${CLASS}/homework`);
-    }
-  }
+  return embeddedLink(item);
+}
 
-  // Last resort: first http(s) URL embedded in body/title (shown as icon, not text).
+function embeddedLink(item) {
+  // Some notification producers put the URL in the message instead of the metadata.
   const blob = `${item?.body || ""} ${item?.title || ""}`;
   const embedded = blob.match(/https?:\/\/[^\s<>"'）】)\]]+/i);
   if (embedded?.[0]) {

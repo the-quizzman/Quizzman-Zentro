@@ -37,7 +37,7 @@ async function refreshFromIdSys() {
   for (const owner of ssoOwners()) {
     if (typeof owner.refreshAccessToken === "function") {
       try {
-        const ok = await owner.refreshAccessToken();
+        const ok = await owner.refreshAccessToken(true);
         if (ok) return true;
       } catch {
         /* ignore */

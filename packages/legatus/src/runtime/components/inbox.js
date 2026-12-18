@@ -1,8 +1,8 @@
 import { activityKind, activityLabel } from "../core/activity.js";
-import { bindNotificationList, notificationItemHtml, mascotHtml } from "./item.js";
+import { bindNotificationList, notificationItemHtml, legatusLogoHtml } from "./item.js";
 
 const PAGE_SIZE = 10;
-const FILTERS = ["all", "unread", "learning", "library", "updates"];
+const FILTERS = ["all", "unread", "learning", "library", "updates", "system"];
 const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 export function dateGroup(iso, now = new Date()) {
@@ -75,14 +75,19 @@ export class InboxView {
       groups.get(key).push(item);
     }
     const rows = [...groups].map(([key, items]) => `<section class="lg-feed-group"><h4 class="lg-feed-heading">${esc(t(key))}</h4>${items.map((item) => notificationItemHtml(item, this.runtime.i18n)).join("")}</section>`).join("");
-    const empty = `<div class="lg-empty lg-inbox-empty">${mascotHtml("owl")}<span>${esc(t(busy ? "loading" : state.error ? "feedError" : canFetch ? "emptyLoaded" : "emptyFilter"))}</span></div>`;
+    const disconnected = !state.connected && (state.connectionStatus === "error" || state.connectionStatus === "offline");
+    const hasError = Boolean(state.error || disconnected);
+    const reloadSvg = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>';
+    const empty = hasError && !busy
+      ? `<div class="lg-reload-center" role="alert"><button type="button" class="lg-reload-btn" data-feed-action="retry" aria-label="${esc(t("reconnect"))}" title="${esc(t("reconnect"))}">${reloadSvg}</button></div>`
+      : `<div class="lg-empty lg-inbox-empty">${legatusLogoHtml()}<span>${esc(t(busy ? "loading" : canFetch ? "emptyLoaded" : "emptyFilter"))}</span></div>`;
     root.innerHTML = `<div class="lg-filters" role="group" aria-label="${esc(t("filterNotifications"))}">${filters}</div>
       <div class="lg-feed-rows" aria-busy="${busy}">${rows || empty}</div>
-      ${state.error ? `<div class="lg-feed-error" role="alert">${esc(t("feedError"))}<button type="button" data-feed-action="retry">${esc(t("retry"))}</button></div>` : ""}
+      ${hasError && rows ? `<div class="lg-feed-error lg-feed-error--compact" role="alert"><button type="button" class="lg-reload-btn lg-reload-btn--sm" data-feed-action="retry" aria-label="${esc(t("reconnect"))}" title="${esc(t("reconnect"))}">${reloadSvg}</button></div>` : ""}
       <nav class="lg-pagination" aria-label="${esc(t("pagination"))}">
-        <button type="button" data-feed-action="previous" ${(!cachedOlder && !canFetch) || busy ? "disabled" : ""}>‹ ${esc(t(busy ? "loading" : "previousPage"))}</button>
+        <button type="button" data-feed-action="next" ${this.page === 0 || busy ? "disabled" : ""}><span aria-hidden="true">‹</span> ${esc(t("newerPage"))}</button>
         <span role="status" aria-live="polite">${esc(t("page"))} ${this.page + 1}<small>${matching.length ? `${start + 1}–${Math.min(start + PAGE_SIZE, matching.length)} / ${matching.length}${state.hasMore ? "+" : ""}` : "0"}</small></span>
-        <button type="button" data-feed-action="next" ${this.page === 0 || busy ? "disabled" : ""}>${esc(t("nextPage"))} ›</button>
+        <button type="button" data-feed-action="previous" ${(!cachedOlder && !canFetch) || busy ? "disabled" : ""}>${esc(t("olderPage"))} <span aria-hidden="true">›</span></button>
       </nav>`;
     root.querySelectorAll("[data-feed-action]").forEach((button) => button.addEventListener("click", async () => {
       const action = button.dataset.feedAction;
@@ -90,10 +95,20 @@ export class InboxView {
       else if (action === "previous") await this.older();
       else if (action === "next") { this.page = Math.max(0, this.page - 1); this.onChange(); }
       else if (action === "retry" && !this.runtime.store.get().loading) {
+        button.classList.add("is-spinning");
+        button.disabled = true;
         try {
+          await this.runtime.client.reconnect().catch(() => {});
           const current = this.runtime.store.get();
-          await this.runtime.client.fetchNotifications(current.items.length && current.nextCursor ? { cursor: current.nextCursor } : {});
+          await Promise.allSettled([
+            this.runtime.client.fetchUnread(),
+            this.runtime.client.fetchNotifications(current.items.length && current.nextCursor ? { cursor: current.nextCursor } : { limit: 20 }),
+          ]);
         } catch { /* Keep retry available. */ }
+        finally {
+          button.classList.remove("is-spinning");
+          button.disabled = false;
+        }
       }
     }));
     bindNotificationList(root, this.runtime, { onActivate: this.onActivate });

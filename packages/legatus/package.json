@@ -1,6 +1,6 @@
 {
   "name": "@qmf/legatus",
-  "version": "1.4.0",
+  "version": "1.4.12",
   "description": "QMF Legatus plugin \u2014 notification bell, inbox, toast, realtime client",
   "type": "module",
   "main": "./dist/index.cjs",

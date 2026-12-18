@@ -16,7 +16,7 @@
 (function (global) {
   'use strict';
 
-  var VERSION = '1.0.3';
+  var VERSION = '1.0.4';
   var SUPPORTED_LANG = ['vi', 'en', 'zh', 'zht', 'jp', 'kr', 'fr', 'de', 'es', 'th', 'pt'];
   var SUPPORTED_REGION = ['VN', 'US', 'TW', 'CN', 'JP', 'KR', 'SG', 'AU', 'FR', 'TH', 'DE', 'ES', 'PT', 'GB'];
 
@@ -141,8 +141,18 @@
       }
       if (isQuizzman) {
         document.cookie = name + '=' + encodeURIComponent(value) + maxAge + '; domain=.quizzman.com';
+      } else {
+        document.cookie = name + '=' + encodeURIComponent(value) + maxAge;
       }
-      document.cookie = name + '=' + encodeURIComponent(value) + maxAge;
+    } catch (e) { /* ignore */ }
+  }
+
+  function clearShadowedHostCookie(name) {
+    try {
+      var host = (location && location.hostname) || '';
+      if (host === 'quizzman.com' || host.slice(-13) !== '.quizzman.com') return;
+      var secure = location.protocol === 'https:' ? '; Secure' : '';
+      document.cookie = name + '=; path=/; max-age=0' + secure;
     } catch (e) { /* ignore */ }
   }
 
@@ -151,12 +161,19 @@
     try {
       var parts = String(document.cookie || '').split(';');
       var prefix = name + '=';
+      var matches = [];
       for (var i = 0; i < parts.length; i++) {
         var p = parts[i].trim();
         if (p.indexOf(prefix) === 0) {
-          return decodeURIComponent(p.slice(prefix.length));
+          matches.push(decodeURIComponent(p.slice(prefix.length)));
         }
       }
+      if (!matches.length) return null;
+      if (matches.length > 1) {
+        clearShadowedHostCookie(name);
+        return matches[matches.length - 1];
+      }
+      return matches[0];
     } catch (e) { /* ignore */ }
     return null;
   }
@@ -470,7 +487,9 @@
       langChanged = true;
     }
 
-    if (cookieTheme && cookieTheme !== lsTheme && cookieTheme !== state.theme) {
+    var domTheme = null;
+    try { domTheme = normalizeTheme(document.documentElement.getAttribute('data-theme')); } catch (e) { /* ignore */ }
+    if (cookieTheme && (cookieTheme !== lsTheme || cookieTheme !== state.theme || cookieTheme !== domTheme)) {
       persist({ theme: cookieTheme });
       applyDom({ theme: cookieTheme });
       state.theme = cookieTheme;
@@ -584,8 +603,9 @@
     if (fields.length) {
       var detectSrc = readLangSrcCookie() === 'local' ? 'local' : 'detect';
       persist(patch, detectSrc);
-      applyDom(patch);
-      emit(Object.assign(readCurrent(), patch), fields);
+      var merged = Object.assign(readCurrent(), patch);
+      applyDom(merged);
+      emit(merged, fields);
       state.applied = {
         at: Date.now(),
         fields: fields.slice(),
@@ -600,7 +620,13 @@
       applyDom(cur);
     }
 
-    reconcileFromCookie();
+    var rec = reconcileFromCookie();
+    if (rec && (rec.langChanged || rec.themeChanged)) {
+      var recFields = [];
+      if (rec.langChanged) recFields.push('lang');
+      if (rec.themeChanged) recFields.push('theme');
+      emit(readCurrent(), recFields);
+    }
 
     var now = readCurrent();
     state.lang = now.lang;

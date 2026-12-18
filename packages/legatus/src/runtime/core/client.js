@@ -72,7 +72,13 @@ export class LegatusClient {
   }
 
   async request(path, options = {}) {
-    if (this.shared) return this.shared.request(this, path, options);
+    if (this.shared && !this.shared.disabled) {
+      try {
+        return await this.shared.request(this, path, options);
+      } catch (err) {
+        if (!this.shared.disabled) throw err;
+      }
+    }
     const execute = async (forceRefresh = false) => {
       const authHeaders = await this.headers(forceRefresh);
       return fetch(this.apiUrl(path), {
@@ -196,7 +202,13 @@ export class LegatusClient {
   /** Open the live channel (SSE by default). Idempotent. */
   async connect() {
     this._closed = false;
-    if (this.shared) return this.shared.attach(this);
+    if (this.shared && !this.shared.disabled) {
+      try {
+        return await this.shared.attach(this);
+      } catch (err) {
+        if (!this.shared.disabled) throw err;
+      }
+    }
     this._bindLifecycle();
     return this._ensureLive();
   }
@@ -204,14 +216,16 @@ export class LegatusClient {
   /** User-initiated reconnect: reset backoff and open a single socket. */
   async reconnect() {
     this.store.set({ error: null });
-    if (this.shared) {
-      this._closed = false;
-      await this.shared.attach(this);
-      this.shared.port?.postMessage({ type: "reconnect" });
-      return;
-    }
     this._retries = 0;
     this._closed = false;
+    if (this.shared) {
+      try {
+        await this.shared.reconnect(this);
+        if (this.store.get().connected) return;
+      } catch {
+        /* Shared worker/iframe failed or timed out — fall through to direct SSE. */
+      }
+    }
     this._bindLifecycle();
     this._closeLive();
     return this._ensureLive({ force: true });
@@ -222,6 +236,7 @@ export class LegatusClient {
     this._retries = 0;
     this._stopTimers();
     this._closeLive();
+    this.shared?.state();
     this._setConn({ status: "idle", connected: false, transport: null });
     this.bus.emit("disconnected");
   }
@@ -274,6 +289,7 @@ export class LegatusClient {
     window.addEventListener("offline", this._onOffline);
     window.addEventListener("pagehide", this._onPageHide);
     window.addEventListener("freeze", this._onPageHide);
+    window.addEventListener("resume", this._onOnline);
   }
 
   _handleVisibility() {
@@ -337,24 +353,29 @@ export class LegatusClient {
   async _connectSse() {
     const gen = ++this._generation;
     let token = await this.getToken();
-    if (!token) token = await this.getToken({ forceRefresh: true });
     if (this._closed || gen !== this._generation) return;
 
     const ac = new AbortController();
     this._sseAbort = ac;
     const streamHeaders = { Accept: "text/event-stream" };
     if (token) streamHeaders.Authorization = `Bearer ${token}`;
-    let res;
-    try {
-      res = await fetch(this.streamUrl(), {
+    let timedOut = false;
+    const fetchWithTimeout = (headers) => {
+      timedOut = false;
+      const timer = setTimeout(() => { timedOut = true; ac.abort(); }, 15000);
+      return fetch(this.streamUrl(), {
         method: "GET",
-        headers: streamHeaders,
+        headers,
         credentials: "include",
         signal: ac.signal,
         cache: "no-store",
-      });
+      }).finally(() => clearTimeout(timer));
+    };
+    let res;
+    try {
+      res = await fetchWithTimeout(streamHeaders);
     } catch {
-      if (ac.signal.aborted || this._closed || gen !== this._generation) return;
+      if ((ac.signal.aborted && !timedOut) || this._closed || gen !== this._generation) return;
       this._sseAbort = null;
       this._scheduleReconnect();
       return;
@@ -369,15 +390,9 @@ export class LegatusClient {
       const retryHeaders = { Accept: "text/event-stream" };
       if (token) retryHeaders.Authorization = `Bearer ${token}`;
       try {
-        res = await fetch(this.streamUrl(), {
-          method: "GET",
-          headers: retryHeaders,
-          credentials: "include",
-          signal: ac.signal,
-          cache: "no-store",
-        });
+        res = await fetchWithTimeout(retryHeaders);
       } catch {
-        if (ac.signal.aborted || this._closed || gen !== this._generation) return;
+        if ((ac.signal.aborted && !timedOut) || this._closed || gen !== this._generation) return;
         this._sseAbort = null;
         this._scheduleReconnect();
         return;
@@ -402,21 +417,25 @@ export class LegatusClient {
       return;
     }
 
-    this._retries = 0;
+    clearTimeout(this._stableTimer);
+    this._stableTimer = setTimeout(() => {
+      if (!this._closed && gen === this._generation && this._sseAbort === ac) {
+        this._retries = 0;
+      }
+    }, 15000);
     this._setConn({ status: "live", connected: true, transport: "sse", error: null });
     this.bus.emit("connected", { transport: "sse" });
-    try {
-      await this.fetchUnread().catch(() => {});
-    } catch {
-      /* ignore */
-    }
+    void this.fetchUnread().catch(() => {});
+    void this._pumpSse(res.body, ac, gen);
+  }
 
+  async _pumpSse(body, ac, gen) {
     try {
-      await this._readSse(res.body, gen);
+      await this._readSse(body, gen);
     } catch (err) {
       if (err && (err.name === 'AbortError' || ac.signal.aborted)) return;
-      throw err;
     } finally {
+      clearTimeout(this._stableTimer);
       if (this._sseAbort === ac) this._sseAbort = null;
       if (!this._closed && gen === this._generation && !documentHidden()) {
         this._setConn({ status: "reconnecting", connected: false, transport: "sse" });
@@ -542,7 +561,7 @@ export class LegatusClient {
       return;
     }
     clearTimeout(this._reconnect);
-    const cap = Math.min(30000, 1000 * 2 ** Math.min(this._retries, 5));
+    const cap = Math.min(60000, 2000 * 2 ** Math.min(this._retries, 5));
     const delay = Math.round(cap * (0.6 + Math.random() * 0.4));
     this._retries += 1;
     this._setConn({ status: "reconnecting", connected: false });

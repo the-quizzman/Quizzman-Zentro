@@ -62,7 +62,7 @@ test('filters, date groups, mascot stacks and mobile share page state; read item
   assert.ok([...f.root().querySelectorAll('.lg-item')].every((row)=>Number(row.dataset.receiver.slice(1))%3===1));
   assert.equal(f.root().querySelectorAll('.lg-item').length,f.bell.shadowRoot.querySelector('[data-list-mobile]').querySelectorAll('.lg-item').length);
   f.root().querySelector('[data-feed-action="learning"]').click();
-  assert.ok(f.root().querySelector('.lg-faces svg')); assert.ok(f.root().querySelector('.lg-feed-heading'));
+  assert.ok(f.root().querySelector('.lg-faces img')); assert.ok(f.root().querySelector('.lg-feed-heading'));
   f.root().querySelector('[data-feed-action="unread"]').click();
   const row=f.root().querySelector('.lg-item'); const id=row.dataset.receiver; row.click(); await tick();
   assert.equal(f.root().querySelector(`[data-receiver="${id}"]`),null);
@@ -127,7 +127,7 @@ test('group classification, legacy deep links and unsafe text are handled withou
   assert.equal(resolveNotificationUrl({data:{url:'javascript:alert(1)'}}),null);
   const i18n=createI18n(()=> 'vi');
   const html=notificationItemHtml({title:'<img src=x onerror=alert(1)>',body:'<script>alert(1)</script>',receiver_id:'x',data:{actors:[{name:'<svg onload=alert(1)>',avatarId:'fox'}]}},i18n);
-  assert.ok(!html.includes('<img')); assert.ok(!html.includes('<script>')); assert.ok(html.includes('&lt;img'));
+  assert.ok(!html.includes('<img src=x')); assert.ok(!html.includes('<script>')); assert.ok(html.includes('&lt;img'));
   assert.equal(actorsFromItem({data:{actors:[{name:'An',avatarId:'fox'},{name:'an',avatarId:'panda'}]}}).length,1);
 });
 
@@ -136,13 +136,24 @@ test('styles parse, with mobile filters and accessible focus states',()=>{
   assert.match(css,/\.lg-pagination/); assert.match(css,/:focus-visible/);
 });
 
+test('all Library author events open the relevant quiz report', () => {
+  const editor = 'https://app.quizzman.com/quiz-editor/edit/quiz-123';
+  for (const action of ['used', 'liked', 'thanked', 'saved']) {
+    const item = { data: { event_type: 'library.quiz.' + action, quiz_id: 'quiz-123', url: editor } };
+    const suffix = action === 'used' ? '' : '&tab=engagement';
+    assert.equal(resolveNotificationUrl(item), 'https://lib.quizzman.com/my-resources/shared?quiz=quiz-123' + suffix);
+  }
+  const unrelated = { event_type: 'homework.progress', data: { quiz_id: 'quiz-123', deepLink: 'https://app.quizzman.com/assignment/?section=activity' } };
+  assert.equal(resolveNotificationUrl(unrelated), unrelated.data.deepLink);
+});
+
 test('chronological controls: newest disables Next, Previous loads older, oldest disables Previous',async()=>{
   const f=fixture(makeItems(21)); await f.bell.open();
   const previous=()=>f.root().querySelector('[data-feed-action="previous"]');
   const next=()=>f.root().querySelector('[data-feed-action="next"]');
   assert.equal(next().disabled,true);
   assert.equal(previous().disabled,false);
-  assert.match(previous().textContent,/Trước|Previous/);
+  assert.match(previous().textContent,/Cũ hơn/);
   previous().click(); await tick();
   assert.equal(f.root().querySelector('.lg-item').dataset.receiver,'r10');
   assert.equal(next().disabled,false);
@@ -153,4 +164,90 @@ test('chronological controls: newest disables Next, Previous loads older, oldest
   next().click(); await tick();
   assert.equal(f.root().querySelector('.lg-item').dataset.receiver,'r10');
   f.dom.window.close();
+});
+
+
+test('Quiz mascot IDs and aliases use the official portraits and links have readable labels', () => {
+  const item = {
+    receiver_id: 'test',
+    title: 'Quiz Sample',
+    data: { url: 'https://lib.quizzman.com/', actors: [
+      { name: 'An', avatarId: 'lumi_sprite:christmas' },
+      { name: 'Bình', mascot_id: 'fox' },
+      { name: 'Cường', avatar_id: 'https://example.invalid/mascot.svg' }
+    ] }
+  };
+  assert.deepEqual(actorsFromItem(item).map(actor => actor.avatarId), ['lumi_sprite', 'zazu_fox', 'qubi_robot']);
+  const dom = new JSDOM(notificationItemHtml(item, createI18n(() => 'vi')));
+  const doc = dom.window.document;
+  assert.match(doc.querySelector('img').src, /1[.]4[.]2[/]mascots[/]lumi_sprite[.]svg$/);
+  assert.match(doc.querySelectorAll('img')[1].src, /zazu_fox[.]svg$/);
+  assert.equal(doc.querySelector('.lg-face--more').textContent, '+1');
+  const link = doc.querySelector('.lg-item-open');
+  assert.equal(link.href, 'https://lib.quizzman.com/');
+  assert.equal(link.textContent, 'Mở trang');
+  dom.window.close();
+});
+
+
+test('System filter keeps infrastructure notices separate from product updates', async () => {
+  const all = makeItems(6);
+  all[0].event_type = 'astro.ziwei.star_placement_fixed';
+  all[1].data.category = 'system';
+  all[2].event_type = 'system.maintenance';
+  const f = fixture(all);
+  await f.bell.open();
+  const system = f.root().querySelector('[data-feed-action="system"]');
+  assert.equal(system.textContent, 'Hệ thống');
+  assert.equal(resolveNotificationUrl({ event_type: 'system.maintenance', title: 'Quizzman maintenance' }), null);
+  assert.equal(resolveNotificationUrl({ data: { category: 'system', url: 'https://status.quizzman.com/' } }), 'https://status.quizzman.com/');
+  system.click();
+  assert.deepEqual([...f.root().querySelectorAll('[data-receiver]')].map(el => el.dataset.receiver), ['r0','r1','r2']);
+  f.root().querySelector('[data-feed-action="updates"]').click();
+  assert.deepEqual([...f.root().querySelectorAll('[data-receiver]')].map(el => el.dataset.receiver), ['r5']);
+  f.dom.window.close();
+});
+
+test('known account names link canonically; nicknames are colored text and ambiguous names stay plain', () => {
+  const item = {
+    receiver_id: 'actor-names',
+    title: 'Một lượt làm mới',
+    body: 'Minh Anh và Mèo đã nộp bài. Minh Anh khác MinhAn. Mèo đọc bài của An & Bé. TEST vừa vào. <img src=x>.',
+    data: { actors: [
+      { name: 'Minh Anh', username: '@Minh.Anh' },
+      { nickname: 'Mèo', username: 'do_not_link_this' },
+      { name: 'An & Bé', username: 'an_be' },
+      { name: 'TEST', username: '../wrong' },
+      { name: 'TEST', username: 'test2' }
+    ]}
+  };
+  const dom = new JSDOM(notificationItemHtml(item, createI18n(() => 'vi')));
+  const doc = dom.window.document;
+  const links = [...doc.querySelectorAll('.lg-item-body a')];
+  assert.deepEqual(links.map(a => a.href), ['https://quizzman.com/@minh.anh', 'https://quizzman.com/@minh.anh', 'https://quizzman.com/@an_be']);
+  const text = [...doc.querySelectorAll('.lg-item-body strong')];
+  assert.deepEqual(text.map(name => name.textContent), ['Mèo', 'Mèo', 'TEST']);
+  assert.notEqual(links[0].dataset.actorColor, text[0].dataset.actorColor);
+  assert.equal(links[0].dataset.actorColor, links[1].dataset.actorColor);
+  assert.equal(doc.querySelectorAll('.lg-item-body img').length, 0);
+  assert.ok(doc.querySelector('.lg-item-body').textContent.includes('MinhAn'));
+  dom.window.close();
+});
+
+test('legacy classroom sender is highlighted as plain text', () => {
+  const item = { event_type: 'classroom.assignment.assigned', body: '黃耿陽 vừa Assign: HSK 3', data: {} };
+  assert.deepEqual(actorsFromItem(item).map(({ name, username }) => [name, username]), [['黃耿陽','']]);
+  const dom = new JSDOM(notificationItemHtml(item, createI18n(() => 'vi')));
+  assert.equal(dom.window.document.querySelector('.lg-item-body strong').textContent, '黃耿陽');
+  assert.equal(dom.window.document.querySelector('.lg-item-body a'), null);
+  dom.window.close();
+});
+
+
+test('Traditional Chinese inbox renders filter and page labels in the same locale', () => {
+  const t = createI18n(() => 'zht').t;
+  assert.deepEqual([
+    t('filterAll'), t('filterUnread'), t('groupLearning'), t('groupLibrary'),
+    t('groupUpdates'), t('groupSystem'), t('page'), t('today'), t('openLink')
+  ], ['全部','未讀','作答動態','資料庫','更新','系統','頁碼','今天','開啟頁面']);
 });

@@ -4,7 +4,7 @@
  */
 
 import { applyTheme, ensureQuizFont, watchTheme } from "../core/theme.js";
-import { mascotHtml } from "./item.js";
+import { legatusLogoHtml, inboxLinkHtml } from "./item.js";
 import { InboxView } from "./inbox.js";
 import { connectionBarHtml, paintConnection } from "../core/connection-ui.js";
 
@@ -97,7 +97,7 @@ export function defineCenter(cssText, runtime) {
           <div class="lg-center-dialog" role="dialog" aria-modal="true" aria-label="${escapeAttr(title)}">
             <div class="lg-panel-head">
               <div class="lg-panel-head-main">
-                <h3 class="lg-panel-title lg-title-with-mascot">${mascotHtml("owl")}${escapeHtml(title)}</h3>
+                <h3 class="lg-panel-title lg-title-with-mascot">${legatusLogoHtml()}${escapeHtml(title)}</h3>
                 ${connectionBarHtml(t)}
               </div>
               <div class="lg-center-actions">
@@ -113,7 +113,7 @@ export function defineCenter(cssText, runtime) {
             <div class="lg-hub-panels">
               <div class="lg-hub-panel" data-panel="activity" role="tabpanel">
                 <div class="lg-list" data-list></div>
-                <div class="lg-panel-foot"><a class="lg-open-legatus" href="https://legatus.quizzman.com/">${escapeHtml(t("viewAll"))} ↗</a></div>
+                <div class="lg-panel-foot">${inboxLinkHtml(t("viewAll"))}</div>
               </div>
               <div class="lg-hub-panel" data-panel="mentis" role="tabpanel" hidden>
                 <div class="lg-mentis">
@@ -145,9 +145,20 @@ export function defineCenter(cssText, runtime) {
         ?.addEventListener("click", () => runtime.client.markAllRead().catch(() => {}));
       this.shadowRoot
         .querySelector('[data-action="reconnect"]')
-        ?.addEventListener("click", () => {
-          runtime.client.reconnect().catch(() => {});
-          runtime.client.fetchNotifications({ limit: 20 }).catch(() => {});
+        ?.addEventListener("click", async () => {
+          if (this._reconnecting) return;
+          this._reconnecting = true;
+          try {
+            await runtime.client.reconnect();
+          } catch {
+            /* connection status / store error already updated */
+          } finally {
+            this._reconnecting = false;
+          }
+          await Promise.allSettled([
+            runtime.client.fetchUnread(),
+            runtime.client.fetchNotifications({ limit: 20 }),
+          ]);
         });
       this.shadowRoot.querySelectorAll(".lg-hub-tab").forEach((tab) => {
         tab.addEventListener("click", () => this._setTab(tab.getAttribute("data-tab")));

@@ -6,7 +6,7 @@
   'use strict';
 
   var CDN = 'https://ui.quizzman.com/qmf/dist/legatus';
-  var VERSION = '1.4.0';
+  var VERSION = '1.4.12';
   var loading = null;
   var authWired = false;
 
@@ -48,17 +48,8 @@
   function loadJs() {
     if (isCurrentSdk()) return Promise.resolve();
 
-    // Upgrade the existing client in place: custom elements retain their runtime,
-    // and an open editor never loses unsaved work to a transport upgrade.
-    if (global.Legatus && global.Legatus.client && customElements.get('legatus-bell')) {
-      return new Promise(function (resolve, reject) {
-        var upgrade = document.createElement('script');
-        upgrade.src = CDN + '/' + VERSION + '/upgrade.min.js';
-        upgrade.onload = function () { isCurrentSdk() ? resolve() : reject(new Error('Legatus upgrade failed')); };
-        upgrade.onerror = function () { reject(new Error('Legatus upgrade unavailable')); };
-        document.head.appendChild(upgrade);
-      });
-    }
+    // Registered elements keep their original renderer for the life of the page.
+    if (global.Legatus?.mount && customElements.get('legatus-bell')) return Promise.resolve();
 
     var src = expectedSdkUrl();
     var existing = document.getElementById('qmf-legatus-js');
@@ -97,6 +88,8 @@
           var t = global.IdSysSSO.getToken();
           if (t) return t;
         }
+        // OIDC HttpOnly cookie mode never exposes a JS-readable JWT; avoid redundant /oauth/token + /me calls.
+        if (global.IdSysSSO._oidc) return null;
         if (typeof global.IdSysSSO.getAuth === 'function') {
           return global.IdSysSSO.getAuth().then(function (auth) {
             return (auth && (auth.token || auth.accessToken)) || null;

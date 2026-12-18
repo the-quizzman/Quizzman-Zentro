@@ -12,7 +12,7 @@
 (function (global) {
   'use strict';
 
-  var REV = '2.2.84';
+  var REV = '2.2.104';
   var pending = [];
   var loading = false;
   var revWatchStarted = false;
@@ -128,7 +128,7 @@
   }
 
   function runtimeSrc() {
-    return base() + '/qmf/dist/modules/shell/qmf-shell.runtime.js?v=' + encodeURIComponent(REV);
+    return base() + '/qmf/dist/modules/shell/qmf-shell.runtime.js?v=' + encodeURIComponent(REV) + '&legatus=1.4.10' + '&brand=insight-icons-20261119-bazi';
   }
 
   function revSrc() {

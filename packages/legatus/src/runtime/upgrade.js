@@ -4,7 +4,7 @@ import { InboxView } from './components/inbox.js';
 
 // Preserve existing custom elements, stores and editor state while changing transport.
 const api = globalThis.Legatus;
-if (api && api.version !== '1.4.0' && api.client?.endpoint === 'https://legatus.quizzman.com') {
+if (api && api.version !== '1.4.1' && api.client?.endpoint === 'https://legatus.quizzman.com') {
   const client = api.client;
   const enabled = !client._closed;
   client.disconnect();
@@ -15,7 +15,7 @@ if (api && api.version !== '1.4.0' && api.client?.endpoint === 'https://legatus.
   client._lifecycleBound = false;
   Object.setPrototypeOf(client, LegatusClient.prototype);
   client.shared = sharedTransport(client.endpoint);
-  api.version = '1.4.0';
+  api.version = '1.4.1';
   if (enabled) void client.connect().then(() => api.refresh()).catch(() => {});
 }
 

@@ -80,7 +80,7 @@
         },
         {
           "id": "assignment",
-          "url": "https://app.quizzman.com/assignment/",
+          "url": "https://lib.quizzman.com/my-resources/assignments",
           "label": {
             "en": "Assignments",
             "vi": "Bài giao",
@@ -144,10 +144,10 @@
           "id": "vault",
           "url": "https://play.quizzman.com/arena/",
           "label": {
-            "en": "The Vault",
-            "vi": "The Vault",
-            "zh": "The Vault",
-            "zht": "The Vault"
+            "en": "Quiz Heist",
+            "vi": "Quiz Heist",
+            "zh": "Quiz Heist",
+            "zht": "Quiz Heist"
           },
           "secondary": true
         },
@@ -412,7 +412,7 @@
       "links": [
         {
           "id": "calendar",
-          "url": "https://insight.quizzman.com/tool/calendar-converter",
+          "url": "https://calendar.quizzman.com",
           "label": {
             "en": "Calendar",
             "vi": "Lịch pháp",

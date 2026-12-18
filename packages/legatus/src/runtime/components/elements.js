@@ -4,18 +4,16 @@ import { openNotificationLink, resolveNotificationUrl } from "../core/deepLink.j
 import { connectionBarHtml, connectionStatusOf, paintConnection } from "../core/connection-ui.js";
 import { InboxView } from "./inbox.js";
 import {
+  actorsFromItem,
   bodyNeedsExpand,
   formatBodyHtml,
   mascotHtml,
+  legatusLogoHtml,
+  inboxLinkHtml,
+  OPEN_LINK_SVG,
 } from "./item.js";
 
-const BELL_SVG = `
-<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-  <path d="M12 2.8 Q14.545 2.503 16.6 4.033 Q18.953 5.047 19.967 7.4 Q21.497 9.455 21.2 12 Q21.497 14.545 19.967 16.6 Q18.953 18.953 16.6 19.967 Q14.545 21.497 12 21.2 Q9.455 21.497 7.4 19.967 Q5.047 18.953 4.033 16.6 Q2.503 14.545 2.8 12 Q2.503 9.455 4.033 7.4 Q5.047 5.047 7.4 4.033 Q9.455 2.503 12 2.8 Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
-  <circle cx="12" cy="12" r="6.35" stroke="currentColor" stroke-width="1.05"/>
-  <circle cx="12" cy="11.55" r="3.15" stroke="currentColor" stroke-width="1.55"/>
-  <path d="M13.85 13.55 L16.15 16.05" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/>
-</svg>`;
+const BELL_SVG = `<img class="lg-bell-logo" src="https://ui.quizzman.com/qmf/assets/logo/nav/legatus-80.webp?v=20261201-legatus" width="24" height="24" alt="" aria-hidden="true" decoding="async" />`;
 
 function isMobile() {
   return typeof window !== "undefined" && window.matchMedia("(max-width: 720px)").matches;
@@ -42,7 +40,10 @@ export function defineBell(cssText, runtime) {
         if (!path.includes(this)) this.close();
       };
       this._onKey = (e) => {
-        if (e.key === "Escape") this.close();
+        if (e.key !== "Escape" || !this._open) return;
+        const focused = this.shadowRoot.activeElement;
+        this.close();
+        if (focused) this.shadowRoot.querySelector(".lg-bell")?.focus();
       };
     }
 
@@ -89,14 +90,14 @@ export function defineBell(cssText, runtime) {
           <div class="lg-panel" part="panel" data-open="false" aria-hidden="true" role="dialog" aria-label="${escapeAttr(label)}">
             <div class="lg-panel-head">
               <div class="lg-panel-head-main">
-                <h3 class="lg-panel-title lg-title-with-mascot">${mascotHtml("owl")}${escapeHtml(label)}</h3>
+                <h3 class="lg-panel-title lg-title-with-mascot">${legatusLogoHtml()}${escapeHtml(label)}</h3>
                 ${connectionBarHtml(t)}
               </div>
               <button class="lg-link" type="button" data-action="read-all">${escapeHtml(t("markAllRead"))}</button>
             </div>
             <div class="lg-list" data-list></div>
             <div class="lg-panel-foot">
-              <a class="lg-open-legatus" href="https://legatus.quizzman.com/">${escapeHtml(t("viewAll"))} ↗</a>
+              ${inboxLinkHtml(t("viewAll"))}
             </div>
           </div>
           <div class="lg-sheet-backdrop" data-open="false" hidden aria-hidden="true"></div>
@@ -104,14 +105,14 @@ export function defineBell(cssText, runtime) {
             <div class="lg-sheet-handle"></div>
             <div class="lg-panel-head">
               <div class="lg-panel-head-main">
-                <h3 class="lg-panel-title lg-title-with-mascot">${mascotHtml("owl")}${escapeHtml(label)}</h3>
+                <h3 class="lg-panel-title lg-title-with-mascot">${legatusLogoHtml()}${escapeHtml(label)}</h3>
                 ${connectionBarHtml(t)}
               </div>
               <button class="lg-link" type="button" data-action="read-all">${escapeHtml(t("markAllRead"))}</button>
             </div>
             <div class="lg-list" data-list-mobile></div>
             <div class="lg-panel-foot">
-              <a class="lg-open-legatus" href="https://legatus.quizzman.com/">${escapeHtml(t("viewAll"))} ↗</a>
+              ${inboxLinkHtml(t("viewAll"))}
             </div>
           </div>
         </div>
@@ -124,11 +125,23 @@ export function defineBell(cssText, runtime) {
       root.querySelectorAll('[data-action="read-all"]').forEach((el) =>
         el.addEventListener("click", () => runtime.client.markAllRead().catch(() => {}))
       );
+      const onReconnect = async () => {
+        if (this._reconnecting) return;
+        this._reconnecting = true;
+        try {
+          await runtime.client.reconnect();
+        } catch {
+          /* connection status / store error already updated */
+        } finally {
+          this._reconnecting = false;
+        }
+        await Promise.allSettled([
+          runtime.client.fetchUnread(),
+          runtime.client.fetchNotifications({ limit: 20 }),
+        ]);
+      };
       root.querySelectorAll('[data-action="reconnect"]').forEach((el) =>
-        el.addEventListener("click", () => {
-          runtime.client.reconnect().catch(() => {});
-          runtime.client.fetchNotifications({ limit: 20 }).catch(() => {});
-        })
+        el.addEventListener("click", () => { void onReconnect(); })
       );
     }
 
@@ -194,6 +207,13 @@ export function defineBell(cssText, runtime) {
         this.shadowRoot.querySelector(".lg-sheet-backdrop").setAttribute("aria-hidden", "true");
       }
       runtime.store.set({ open: true });
+      const connStatus = connectionStatusOf(runtime.store.get());
+      const online = typeof navigator === "undefined" || navigator.onLine !== false;
+      if (online && connStatus === "error") {
+        await runtime.client.reconnect().catch(() => {});
+      } else if (online && (connStatus === "idle" || connStatus === "paused" || connStatus === "offline")) {
+        void runtime.client.connect().catch(() => {});
+      }
       try {
         await runtime.client.fetchNotifications();
         await runtime.client.fetchUnread();
@@ -272,17 +292,17 @@ export function defineToastHost(cssText, runtime) {
       const canExpand = bodyNeedsExpand(rawBody);
       const openLabel = t("openLink");
       const linkHtml = url
-        ? `<button class="lg-toast-open" type="button" data-action="open-link" title="${escapeAttr(openLabel)}" aria-label="${escapeAttr(openLabel)}"><svg class="lg-link-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 4 10.59 5.41 16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></button>`
+        ? `<button class="lg-toast-open" type="button" data-action="open-link">${escapeHtml(openLabel)}${OPEN_LINK_SVG}</button>`
         : "";
       const expandHtml = canExpand
         ? `<button class="lg-toast-more" type="button" data-action="expand">${escapeHtml(t("readMore"))}</button>`
         : "";
-      const bodyHtml = formatBodyHtml(rawBody, "lg-toast-body");
+      const bodyHtml = formatBodyHtml(rawBody, "lg-toast-body", actorsFromItem(item || payload));
       el.innerHTML = `
-        <p class="lg-toast-title">${escapeHtml(payload.title || item?.title || t("notice"))}${linkHtml}</p>
+        <p class="lg-toast-title">${escapeHtml(payload.title || item?.title || t("notice"))}</p>
         <button type="button" class="lg-toast-dismiss" aria-label="${escapeAttr(t("dismiss"))}">✕</button>
         ${bodyHtml}
-        ${expandHtml}
+        ${linkHtml || expandHtml ? `<div class="lg-toast-actions">${linkHtml}${expandHtml}</div>` : ""}
       `;
 
       let timer = null;

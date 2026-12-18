@@ -12,14 +12,14 @@
   'use strict';
 
   var Runtime = {
-    shell: '2.2.84',
+    shell: '2.2.104',
     packages: {
-      header: '3.13.11',
-      auth: '2.0.9',
-      legatus: '1.4.0',
+      header: '3.14.10',
+      auth: '2.0.12',
+      legatus: '1.4.12',
       sso: '20260906noloop',
       i18n: '1.0.6',
-      prefs: '1.0.5',
+      prefs: '1.0.7',
       analytics: '1.1.0',
       ads: '1.0.2',
     },
