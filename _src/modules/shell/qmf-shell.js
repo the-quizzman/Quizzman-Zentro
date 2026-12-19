@@ -12,7 +12,7 @@
 (function (global) {
   'use strict';
 
-  var REV = '2.2.104';
+  var REV = '2.2.105';
   var pending = [];
   var loading = false;
   var revWatchStarted = false;
